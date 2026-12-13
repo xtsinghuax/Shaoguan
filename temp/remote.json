@@ -1,0 +1,114 @@
+[
+  {
+    "name": ".gitattributes",
+    "path": ".gitattributes",
+    "sha": "dfe0770424b2a19faf507a501ebfc23be8f54e7b",
+    "size": 66,
+    "url": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/.gitattributes?ref=main",
+    "html_url": "https://github.com/xtsinghuax/Shaoguan/blob/main/.gitattributes",
+    "git_url": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/dfe0770424b2a19faf507a501ebfc23be8f54e7b",
+    "download_url": "https://raw.githubusercontent.com/xtsinghuax/Shaoguan/main/.gitattributes",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/.gitattributes?ref=main",
+      "git": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/dfe0770424b2a19faf507a501ebfc23be8f54e7b",
+      "html": "https://github.com/xtsinghuax/Shaoguan/blob/main/.gitattributes"
+    }
+  },
+  {
+    "name": "CNAME",
+    "path": "CNAME",
+    "sha": "a344faf6af574d44880994fcdc641a63ad547aa1",
+    "size": 34,
+    "url": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/CNAME?ref=main",
+    "html_url": "https://github.com/xtsinghuax/Shaoguan/blob/main/CNAME",
+    "git_url": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/a344faf6af574d44880994fcdc641a63ad547aa1",
+    "download_url": "https://raw.githubusercontent.com/xtsinghuax/Shaoguan/main/CNAME",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/CNAME?ref=main",
+      "git": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/a344faf6af574d44880994fcdc641a63ad547aa1",
+      "html": "https://github.com/xtsinghuax/Shaoguan/blob/main/CNAME"
+    }
+  },
+  {
+    "name": "index.html",
+    "path": "index.html",
+    "sha": "dfc482b2b5689261b8ca47b501291f13e56b0821",
+    "size": 2213212,
+    "url": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/index.html?ref=main",
+    "html_url": "https://github.com/xtsinghuax/Shaoguan/blob/main/index.html",
+    "git_url": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/dfc482b2b5689261b8ca47b501291f13e56b0821",
+    "download_url": "https://raw.githubusercontent.com/xtsinghuax/Shaoguan/main/index.html",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/index.html?ref=main",
+      "git": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/dfc482b2b5689261b8ca47b501291f13e56b0821",
+      "html": "https://github.com/xtsinghuax/Shaoguan/blob/main/index.html"
+    }
+  },
+  {
+    "name": "广东北江中学.glb",
+    "path": "广东北江中学.glb",
+    "sha": "f3684633d087131733c2cd3aecdc68ea11097010",
+    "size": 81966700,
+    "url": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/%E5%B9%BF%E4%B8%9C%E5%8C%97%E6%B1%9F%E4%B8%AD%E5%AD%A6.glb?ref=main",
+    "html_url": "https://github.com/xtsinghuax/Shaoguan/blob/main/%E5%B9%BF%E4%B8%9C%E5%8C%97%E6%B1%9F%E4%B8%AD%E5%AD%A6.glb",
+    "git_url": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/f3684633d087131733c2cd3aecdc68ea11097010",
+    "download_url": "https://raw.githubusercontent.com/xtsinghuax/Shaoguan/main/广东北江中学.glb",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/%E5%B9%BF%E4%B8%9C%E5%8C%97%E6%B1%9F%E4%B8%AD%E5%AD%A6.glb?ref=main",
+      "git": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/f3684633d087131733c2cd3aecdc68ea11097010",
+      "html": "https://github.com/xtsinghuax/Shaoguan/blob/main/%E5%B9%BF%E4%B8%9C%E5%8C%97%E6%B1%9F%E4%B8%AD%E5%AD%A6.glb"
+    }
+  },
+  {
+    "name": "漫步预览.jpg",
+    "path": "漫步预览.jpg",
+    "sha": "be1223228b5ef7f7666805269cc72f7e2f86791c",
+    "size": 512162,
+    "url": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/%E6%BC%AB%E6%AD%A5%E9%A2%84%E8%A7%88.jpg?ref=main",
+    "html_url": "https://github.com/xtsinghuax/Shaoguan/blob/main/%E6%BC%AB%E6%AD%A5%E9%A2%84%E8%A7%88.jpg",
+    "git_url": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/be1223228b5ef7f7666805269cc72f7e2f86791c",
+    "download_url": "https://raw.githubusercontent.com/xtsinghuax/Shaoguan/main/漫步预览.jpg",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/%E6%BC%AB%E6%AD%A5%E9%A2%84%E8%A7%88.jpg?ref=main",
+      "git": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/be1223228b5ef7f7666805269cc72f7e2f86791c",
+      "html": "https://github.com/xtsinghuax/Shaoguan/blob/main/%E6%BC%AB%E6%AD%A5%E9%A2%84%E8%A7%88.jpg"
+    }
+  },
+  {
+    "name": "韶关东站站房.glb",
+    "path": "韶关东站站房.glb",
+    "sha": "7e0a26399b5c7fbd01fc35a353876164a99e4a68",
+    "size": 8562432,
+    "url": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/%E9%9F%B6%E5%85%B3%E4%B8%9C%E7%AB%99%E7%AB%99%E6%88%BF.glb?ref=main",
+    "html_url": "https://github.com/xtsinghuax/Shaoguan/blob/main/%E9%9F%B6%E5%85%B3%E4%B8%9C%E7%AB%99%E7%AB%99%E6%88%BF.glb",
+    "git_url": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/7e0a26399b5c7fbd01fc35a353876164a99e4a68",
+    "download_url": "https://raw.githubusercontent.com/xtsinghuax/Shaoguan/main/韶关东站站房.glb",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/%E9%9F%B6%E5%85%B3%E4%B8%9C%E7%AB%99%E7%AB%99%E6%88%BF.glb?ref=main",
+      "git": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/7e0a26399b5c7fbd01fc35a353876164a99e4a68",
+      "html": "https://github.com/xtsinghuax/Shaoguan/blob/main/%E9%9F%B6%E5%85%B3%E4%B8%9C%E7%AB%99%E7%AB%99%E6%88%BF.glb"
+    }
+  },
+  {
+    "name": "韶关漫步源码与建模说明.zip",
+    "path": "韶关漫步源码与建模说明.zip",
+    "sha": "911571705a3a04a9cdef9acedfa3ed4f310d2acd",
+    "size": 4570593,
+    "url": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/%E9%9F%B6%E5%85%B3%E6%BC%AB%E6%AD%A5%E6%BA%90%E7%A0%81%E4%B8%8E%E5%BB%BA%E6%A8%A1%E8%AF%B4%E6%98%8E.zip?ref=main",
+    "html_url": "https://github.com/xtsinghuax/Shaoguan/blob/main/%E9%9F%B6%E5%85%B3%E6%BC%AB%E6%AD%A5%E6%BA%90%E7%A0%81%E4%B8%8E%E5%BB%BA%E6%A8%A1%E8%AF%B4%E6%98%8E.zip",
+    "git_url": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/911571705a3a04a9cdef9acedfa3ed4f310d2acd",
+    "download_url": "https://raw.githubusercontent.com/xtsinghuax/Shaoguan/main/韶关漫步源码与建模说明.zip",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/xtsinghuax/Shaoguan/contents/%E9%9F%B6%E5%85%B3%E6%BC%AB%E6%AD%A5%E6%BA%90%E7%A0%81%E4%B8%8E%E5%BB%BA%E6%A8%A1%E8%AF%B4%E6%98%8E.zip?ref=main",
+      "git": "https://api.github.com/repos/xtsinghuax/Shaoguan/git/blobs/911571705a3a04a9cdef9acedfa3ed4f310d2acd",
+      "html": "https://github.com/xtsinghuax/Shaoguan/blob/main/%E9%9F%B6%E5%85%B3%E6%BC%AB%E6%AD%A5%E6%BA%90%E7%A0%81%E4%B8%8E%E5%BB%BA%E6%A8%A1%E8%AF%B4%E6%98%8E.zip"
+    }
+  }
+]

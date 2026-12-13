@@ -1,0 +1,205 @@
+[
+  {
+    "school": false,
+    "used": 676475,
+    "seconds": 0.12,
+    "reports": [
+      {
+        "i": 0,
+        "dist": 0.4,
+        "maxRise": 0,
+        "stepCount": 6,
+        "fail": null
+      },
+      {
+        "i": 1,
+        "dist": 39,
+        "maxRise": 0.034,
+        "stepCount": 546,
+        "fail": null
+      },
+      {
+        "i": 2,
+        "dist": 51,
+        "maxRise": 0.034,
+        "stepCount": 714,
+        "fail": null
+      },
+      {
+        "i": 3,
+        "dist": 47.8,
+        "maxRise": 0.034,
+        "stepCount": 670,
+        "fail": null
+      },
+      {
+        "i": 4,
+        "dist": 100.9,
+        "maxRise": 0.034,
+        "stepCount": 1413,
+        "fail": null
+      },
+      {
+        "i": 5,
+        "dist": 158.4,
+        "maxRise": 0.034,
+        "stepCount": 2218,
+        "fail": null
+      },
+      {
+        "i": 6,
+        "dist": 176.4,
+        "maxRise": 0.124,
+        "stepCount": 2470,
+        "fail": null
+      },
+      {
+        "i": 7,
+        "dist": 290.9,
+        "maxRise": 0.124,
+        "stepCount": 4073,
+        "fail": null
+      },
+      {
+        "i": 8,
+        "dist": 612.5,
+        "maxRise": 0.14,
+        "stepCount": 8575,
+        "fail": null
+      },
+      {
+        "i": 9,
+        "dist": 804.9,
+        "maxRise": 0.14,
+        "stepCount": 11269,
+        "fail": null
+      },
+      {
+        "i": 10,
+        "dist": 778.7,
+        "maxRise": 0.14,
+        "stepCount": 10902,
+        "fail": null
+      },
+      {
+        "i": 11,
+        "dist": 682.7,
+        "maxRise": 0.14,
+        "stepCount": 9558,
+        "fail": null
+      },
+      {
+        "i": 12,
+        "dist": 322.4,
+        "maxRise": 0.034,
+        "stepCount": 4514,
+        "fail": null
+      },
+      {
+        "i": 13,
+        "dist": 104.4,
+        "maxRise": 0.034,
+        "stepCount": 1462,
+        "fail": null
+      },
+      {
+        "i": 14,
+        "dist": 150.9,
+        "maxRise": 0.034,
+        "stepCount": 2113,
+        "fail": null
+      }
+    ]
+  },
+  {
+    "school": true,
+    "used": 560958,
+    "seconds": 0.11679999999701977,
+    "reports": [
+      {
+        "i": 0,
+        "dist": 0.5,
+        "maxRise": 0,
+        "stepCount": 8,
+        "fail": null
+      },
+      {
+        "i": 1,
+        "dist": 144.9,
+        "maxRise": 0.025,
+        "stepCount": 2029,
+        "fail": null
+      },
+      {
+        "i": 2,
+        "dist": 226,
+        "maxRise": 0.016,
+        "stepCount": 3164,
+        "fail": null
+      },
+      {
+        "i": 3,
+        "dist": 272.5,
+        "maxRise": 0.016,
+        "stepCount": 3816,
+        "fail": null
+      },
+      {
+        "i": 4,
+        "dist": 330.5,
+        "maxRise": 0.115,
+        "stepCount": 4628,
+        "fail": null
+      },
+      {
+        "i": 5,
+        "dist": 593.2,
+        "maxRise": 0.129,
+        "stepCount": 8306,
+        "fail": null
+      },
+      {
+        "i": 6,
+        "dist": 199.5,
+        "maxRise": 0.025,
+        "stepCount": 2793,
+        "fail": null
+      },
+      {
+        "i": 7,
+        "dist": 294.5,
+        "maxRise": 0.021,
+        "stepCount": 4124,
+        "fail": null
+      },
+      {
+        "i": 8,
+        "dist": 468.5,
+        "maxRise": 0.038,
+        "stepCount": 6560,
+        "fail": null
+      },
+      {
+        "i": 9,
+        "dist": 73.3,
+        "maxRise": 0.002,
+        "stepCount": 1028,
+        "fail": null
+      },
+      {
+        "i": 10,
+        "dist": 203.4,
+        "maxRise": 0.016,
+        "stepCount": 2849,
+        "fail": null
+      },
+      {
+        "i": 11,
+        "dist": 417.5,
+        "maxRise": 0.106,
+        "stepCount": 5845,
+        "fail": null
+      }
+    ]
+  }
+]

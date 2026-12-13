@@ -1,0 +1,163 @@
+{
+  "version": "V2",
+  "mode": "mobile",
+  "frames": 68,
+  "results": [
+    {
+      "name": "站前广场",
+      "fps": 154.9,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 66.6,
+      "long": 1,
+      "calls": 288,
+      "triangles": 258070,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 102482168,
+      "webglLost": false,
+      "textures": 44,
+      "valid": true
+    },
+    {
+      "name": "浈江东岸",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 402,
+      "triangles": 305249,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 102482168,
+      "webglLost": false,
+      "textures": 45,
+      "valid": true
+    },
+    {
+      "name": "桥面",
+      "fps": 180.1,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 7.1,
+      "long": 0,
+      "calls": 204,
+      "triangles": 166474,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 102482168,
+      "webglLost": false,
+      "textures": 45,
+      "valid": true
+    },
+    {
+      "name": "西桥头",
+      "fps": 179.9,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.7,
+      "long": 0,
+      "calls": 545,
+      "triangles": 742731,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 102482168,
+      "webglLost": false,
+      "textures": 45,
+      "valid": true
+    },
+    {
+      "name": "校门",
+      "fps": 167.7,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 28,
+      "long": 0,
+      "calls": 226,
+      "triangles": 910811,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 195364080,
+      "webglLost": false,
+      "textures": 69,
+      "valid": true
+    },
+    {
+      "name": "未来湖",
+      "fps": 180.1,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 173,
+      "triangles": 644649,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 195364080,
+      "webglLost": false,
+      "textures": 69,
+      "valid": true
+    },
+    {
+      "name": "实验楼",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 136,
+      "triangles": 613383,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 195364080,
+      "webglLost": false,
+      "textures": 69,
+      "valid": true
+    },
+    {
+      "name": "田径场",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.7,
+      "long": 0,
+      "calls": 57,
+      "triangles": 238105,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 195364080,
+      "webglLost": false,
+      "textures": 69,
+      "valid": true
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D19) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "size": [
+    390,
+    844
+  ],
+  "dpr": 2,
+  "browser": "HeadlessChrome/158.0.0.0",
+  "ready": 3454,
+  "firstBytes": 1994621,
+  "files": 7,
+  "campus": 1425,
+  "totalBytes": 2042924
+}

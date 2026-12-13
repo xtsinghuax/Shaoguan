@@ -1,0 +1,216 @@
+{
+  "station": {
+    "revision": "b8f99836b50308951e86a4fd883609333fd518c2e2567380b4c7dc1526f1c5ed",
+    "size": [
+      135.235,
+      19.87,
+      54.805
+    ],
+    "meshes": 57,
+    "triangles": 53540,
+    "groups": [
+      "站房体量与站前台阶",
+      "中央幕墙与顶部檐线",
+      "两翼与售票出站区",
+      "候车室门厅",
+      "雨棚与柱列",
+      "站名支架",
+      "韶关东站_·_红色站名",
+      "站房金属屋面与屋顶机组"
+    ],
+    "rawBytes": 8751104,
+    "bytes": 6254652,
+    "compressedTriangles": 53540,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "39f2057ac86ea52daf6aa7fa10e7c601e9599ac90ee4f589a833600ece4f53a9"
+  },
+  "square": {
+    "revision": "08e003c4aceb76128041836d6f07e64a21fe9436a1e10e023c7c466128929293",
+    "size": [
+      563.358,
+      49.56,
+      251.193
+    ],
+    "meshes": 275,
+    "triangles": 387866,
+    "groups": [
+      "站前广场及服务亭",
+      "公交站场、停车场及街道",
+      "广场两侧楼宇与商铺",
+      "站南路、北通道与候车设施"
+    ],
+    "rawBytes": 49776424,
+    "bytes": 17579080,
+    "compressedTriangles": 387866,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "49033fbf353939fcfa3a3589e1eb3692fa2b3a5e9e507e734ac52370bba49da6"
+  },
+  "qujiang": {
+    "revision": "ef5d177646d052eef737acc5744859f22dc6942ff0c738e491ded6536dc9e854",
+    "size": [
+      1410,
+      31.808,
+      1948.92
+    ],
+    "meshes": 483,
+    "triangles": 397498,
+    "groups": [
+      "曲江桥与东端旋梯",
+      "沿江驳岸、护栏与步道",
+      "解放路及沿江道路",
+      "浈江水面静态替代"
+    ],
+    "rawBytes": 36933244,
+    "bytes": 13358824,
+    "compressedTriangles": 397498,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "afd9464a1fcc6de3bdbd5c15d4620e5979485d07d237012d4ba025b2483dcf32"
+  },
+  "town": {
+    "revision": "82a557c061b9a824054ab72f1e524602ca031d8395770c392d82f24e39b1af38",
+    "size": [
+      1278.8,
+      97.07,
+      1390.74
+    ],
+    "meshes": 1316,
+    "triangles": 425521,
+    "groups": [
+      "两岸街区、广场与塔楼",
+      "客运东站、外围街道和公园"
+    ],
+    "rawBytes": 44677296,
+    "bytes": 19271032,
+    "compressedTriangles": 425521,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "25172f7d8d474edaaea0e397f4dd951932100c29a9ee053b56b11291049bfe1a"
+  },
+  "railway": {
+    "revision": "7be38e25c4d8412483c971c6cb38f38fa1b072c4972665ad052fdb0d5e6c4edd",
+    "size": [
+      1078.24,
+      12.42,
+      216.291
+    ],
+    "meshes": 193,
+    "triangles": 39463,
+    "groups": [
+      "站台、铁路和天桥"
+    ],
+    "rawBytes": 9032528,
+    "bytes": 6521192,
+    "compressedTriangles": 39463,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "55647116aba68608a5c160d16b2eed765d5abc707204756e084f68684e6955cc"
+  },
+  "grounds": {
+    "revision": "d6074b438d2b912bed8f3b6c451796a19a287c057109cecaf1f5b72472f2cc89",
+    "size": [
+      1640,
+      42.638,
+      1360
+    ],
+    "meshes": 403,
+    "triangles": 1073557,
+    "groups": [
+      "校园道路、台阶和前场",
+      "未来湖与沿湖步道"
+    ],
+    "rawBytes": 59831252,
+    "bytes": 17576608,
+    "compressedTriangles": 1073557,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "8578566ddef8005b3c31c27f4c770cdc5cbe03e6919ce67c784067e61041a1b0"
+  },
+  "academy": {
+    "revision": "34f93ba8a5deb4d58ff2bfb18c09ffbc317cd2633fedf66d9172371db1856a15",
+    "size": [
+      257.157,
+      33.417,
+      196.715
+    ],
+    "meshes": 81,
+    "triangles": 164425,
+    "groups": [
+      "广东北江中学校门",
+      "办公楼与校徽塔",
+      "全德楼",
+      "实益楼与附楼连廊",
+      "弧廊实验楼",
+      "电教楼与观测穹顶",
+      "综合楼与天窗",
+      "勤进楼与入口平台"
+    ],
+    "rawBytes": 21156140,
+    "bytes": 10948888,
+    "compressedTriangles": 164425,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "c68067d1deec731d75509ffd4b8a771c069c4cc585797f7537947466c1e425b9"
+  },
+  "living": {
+    "revision": "9c01c8be4b4fb949e73048f0b09b9bb337f5154bfd50c89b21611e7912c0edef",
+    "size": [
+      788.5,
+      51.925,
+      611.27
+    ],
+    "meshes": 351,
+    "triangles": 84523,
+    "groups": [
+      "湖畔住宅、校医院与敬廉楼",
+      "生活区宿舍外立面",
+      "坡顶校舍与惠民北路街区"
+    ],
+    "rawBytes": 11212988,
+    "bytes": 6019408,
+    "compressedTriangles": 84523,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "e47fa7b267da5ffb0224944b943ba30e184682653a23fbd1a98b7193bf3f8c07"
+  },
+  "sports": {
+    "revision": "879a90dd22528500ea0561921b8e63852dd4ab79fa982fb2975842d0e417ad9d",
+    "size": [
+      458.076,
+      15.06,
+      286.3
+    ],
+    "meshes": 56,
+    "triangles": 15963,
+    "groups": [
+      "体育馆与运动场"
+    ],
+    "rawBytes": 14984028,
+    "bytes": 14100776,
+    "compressedTriangles": 15963,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "dc5186a0dfd0d6d2cf4d65f0e12b261d606345c273c659f5d9269a9384e53e71"
+  },
+  "gardens": {
+    "revision": "846086949802f514ec7725c8c7701ad2b4eea2046627dfbb3a3b22545581eee2",
+    "size": [
+      817,
+      42.866,
+      647
+    ],
+    "meshes": 406,
+    "triangles": 529012,
+    "groups": [
+      "校园绿化"
+    ],
+    "rawBytes": 38741844,
+    "bytes": 11425928,
+    "compressedTriangles": 529012,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "f6aaabd67d811e9d29c2c5b874f4d32afa888f127dad0d8e2876a639dbd06f5b"
+  }
+}

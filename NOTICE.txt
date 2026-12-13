@@ -1,0 +1,12 @@
+韶关漫步 V2
+本地三维游览用模型，未作测绘认证。
+平面数据 © OpenStreetMap contributors, ODbL 1.0
+https://www.openstreetmap.org/copyright
+地形趋势参考 Mapzen terrain tiles（N24E113）
+https://registry.opendata.aws/terrain-tiles/
+天空、混凝土、沥青来自 Poly Haven，CC0
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+https://polyhaven.com/a/concrete_wall_004
+https://polyhaven.com/a/asphalt_floor
+程序材质、几何和立面图案由工程生成。实景照片与全景只用于观察。
+Three.js MIT License

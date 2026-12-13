@@ -1,0 +1,30 @@
+{
+  "file": "韶关东站与曲江桥.blend",
+  "version": "1c8021cc2b598e326c17744e8156143b5f0381a26303ba811c713de5c8f138a4",
+  "bytes": 49436466,
+  "triangles": 1303888,
+  "meshes": 2312,
+  "packedImages": 21,
+  "missing": [],
+  "views": [
+    "东站与两岸",
+    "站前广场",
+    "站台与天桥",
+    "曲江桥侧",
+    "解放路方向"
+  ],
+  "parts": [
+    "station",
+    "square",
+    "qujiang",
+    "town",
+    "railway"
+  ],
+  "originWGS84": [
+    113.5990847,
+    24.7972591
+  ],
+  "negativeYBearing": 298.56,
+  "reopened": true,
+  "blender": "5.3.1"
+}

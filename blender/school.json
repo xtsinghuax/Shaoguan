@@ -1,0 +1,30 @@
+{
+  "file": "广东北江中学.blend",
+  "version": "f3a2f1e039db7214d086f36a7282dae34300da022a6097433a2412d513a7c51d",
+  "bytes": 71590254,
+  "triangles": 1867480,
+  "meshes": 1297,
+  "packedImages": 37,
+  "missing": [],
+  "views": [
+    "北中全景",
+    "正门",
+    "未来湖",
+    "教学区",
+    "田径场"
+  ],
+  "parts": [
+    "grounds",
+    "academy",
+    "living",
+    "sports",
+    "gardens"
+  ],
+  "originWGS84": [
+    113.584536,
+    24.8134656
+  ],
+  "negativeYBearing": 77.6,
+  "reopened": true,
+  "blender": "5.3.1"
+}
