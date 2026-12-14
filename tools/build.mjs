@@ -5,6 +5,7 @@ import {resolve,dirname} from 'node:path'
 import * as esbuild from 'esbuild'
 const req=createRequire(import.meta.url),read=f=>fs.readFileSync(f,'utf8')
 const license=read(resolve(dirname(req.resolve('three')),'../LICENSE')),template=read('page.html').replace('/*THREE_LICENSE*/',()=> '/*\n'+license+'\n*/')
+const starter=name=>'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>北江中学 · 韶关漫步</title><meta http-equiv="refresh" content="0;url=./'+encodeURIComponent(name)+'?site=school"><p><a href="./'+encodeURIComponent(name)+'?site=school">进入广东北江中学</a></p></html>'
 function save(name,data){
  const b=Buffer.from(data)
  if(fs.existsSync(name)&&b.equals(fs.readFileSync(name)))return
@@ -26,9 +27,15 @@ if(!process.argv.includes('--offline')){
  save('dist/config.js',read('config.js'))
  save('dist/NOTICE.txt',read('NOTICE.txt')+'\n'+license)
  save('dist/.nojekyll','')
+ save('dist/beijiang.html',starter('index.html'))
+ save('dist/eastgate.html',starter('index.html').replaceAll('?site=school','?site=school&amp;point=21'))
  save('dist/index.html',template.replace('<script>/*BUNDLE*/</script>','<script src="./config.js"></script><script type="module" src="./play.js"></script>'))
 }
 if(!process.argv.includes('--web')){
  const code=(await esbuild.build({...opts,loader:{'.jpg':'dataurl','.webp':'dataurl'}})).outputFiles[0].text
+ save('offline/北中直达.html',starter('韶关漫步 V2.html'))
+ for(let [name,index] of [['东校门',21],['电教楼花径',23],['综合楼俯瞰',24],['十字路口',26],['田径场看台',31],['高二楼广场侧梯',32],['高二楼临街侧梯',33],['高一楼连廊',28]]){
+  save('offline/'+name+'.html',starter('韶关漫步 V2.html').replaceAll('?site=school','?site=school&amp;point='+index))
+ }
  save('offline/韶关漫步 V2.html',template.replace('/*BUNDLE*/',()=>code.replaceAll('</script','<\\/script')))
 }

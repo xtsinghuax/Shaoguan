@@ -23,8 +23,8 @@ export function tree(x,z,s=1,small=false){
  const dark=0x574431,h=s*(2.15+rand()*.57),r=.2*s
  let greens=choose([[0x739743,0x92b447,0x4c782d],[0x4b7a39,0x619540,0x71933e],[0x63853b,0x8aab4a,0x789e35]])
  let ox=x+(rand()-.5)*s*.39,oz=z+(rand()-.5)*s*.39
- rod(x,.01,z,ox,h,oz,.285*s,dark,r,10)
- rod(x,.01,z,x+(ox-x)*.71/h,.727,z+(oz-z)*.71/h,.302*s,0xd3c8b1,.282*s,10)
+ rod(x,-.41,z,ox,h,oz,.285*s,dark,r,10)
+ rod(x,-.35,z,x+(ox-x)*.71/h,.727,z+(oz-z)*.71/h,.302*s,0xd3c8b1,.282*s,10)
  if(!small){disk(x,z,.26*s,h+1);ao(x,z,4,4,ground(x,z)+.014)}
  let count=small?5:9
  const jitter=rand()*tau

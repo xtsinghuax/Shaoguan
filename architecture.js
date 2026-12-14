@@ -1,6 +1,11 @@
-import {T,PI,plain,lift,white,box,rod,cyl,sphere,plane,put,slab,space,block,sign,canvas,texture,lit,cement,granite,plates,poly,rand,choose,tint,vec} from './base.js'
+import {T,PI,plain,lift,white,glass,box,rod,cyl,sphere,plane,put,slab,space,block,sign,canvas,texture,lit,cement,granite,plates,poly,rand,choose,tint,vec} from './base.js'
 import {arcStair,letters,windowWall} from './facadeParts.js'
 import {land} from './terrain.js'
+import {tree as shadeTree} from './park.js'
+import {guard,steps} from './campusDetails.js'
+import {plazaStep,mediaDeck,mediaFrame} from './campusLevels.js'
+import {study as Y} from './studyDeck.js'
+import {mediaGarden} from './mediaFront.js'
 const ivory=0xfaf9f2,steel=0xb3c1c1,coral=0xc88769,rose=0xc69e8c,blue=0x255b80,F=3.81
 const c=canvas(512)
 c.fillStyle='#d1cecb';c.fillRect(0,0,512,512)
@@ -36,7 +41,8 @@ function roof(w,d,h){
 function wing(x,z,a,w,d,f,n,color=coral,name='',hall=2.12,style=0){
  space(x,z,a)
  const h=F*f,b=d/2,t=b-hall,span=w/n
- block(0,0,w,d,h+.53)
+ if(style===6)block(0,-hall/2,w,d-hall+.36,h+.53)
+ else block(0,0,w,d,h+.53)
  box(0,-.8,0,w+.18,1.65,d+.14,0x9a948d,cement)
  tiled(0,h/2,-hall/2,w,h,d-hall,style===2?0xe5e8ec:ivory)
  for(let j=0;j<f;j++){
@@ -45,7 +51,11 @@ function wing(x,z,a,w,d,f,n,color=coral,name='',hall=2.12,style=0){
   if(hall){
    box(0,y+F-.2,b-.03,w+.19,.43,.36,ivory)
    box(0,y+F-.432,b-.05,w,.055,.29,0xc7bcb6)
-   if(j>0)rail(w,b,y+.21,style===1?0xf9f4ec:ivory)
+   if(style===6){ /* Railing openings are cut at both sets of landings below. */ }
+   else if(j>0&&style===5){
+    for(let q=0;q<5;q++)box(0,y+.39+q*.212,b,w,.055,.06,steel)
+    for(let u=-w/2;u<=w/2;u+=1.13)box(u,y+.774,b,.046,1.017,.048,steel)
+   }else if(j>0)rail(w,b,y+.21,style===1?0xf9f4ec:ivory)
    else box(0,.24,b,w,.24,.32,color)
    if(style===3||style===1||style===4)box(0,y+F-.042,b+.15,w+.24,.149,.37,style===3?0xa54a38:style===4?0xba6b53:0xe0bc7e)
    slab(0,b-hall/2,w,hall,y+.25,style===1?0x84a9c0:0xc49b84,cement,0,3)
@@ -67,7 +77,7 @@ function wing(x,z,a,w,d,f,n,color=coral,name='',hall=2.12,style=0){
  }
  for(let k=0;k<=n;k++){
   let u=k*span-w/2
-  if(hall)tiled(u,h/2,b-.09,.27,h,.366,[1,3,4].includes(style)?ivory:(k%3===0?color:ivory))
+  if(hall&&style!==6)tiled(u,h/2,b-.09,.27,h,.366,[1,3,4,5,6].includes(style)?ivory:(k%3===0?color:ivory))
   tiled(u,h/2,-b-.108,.18,h,.256,ivory)
  }
  for(let s of [-1,1]){
@@ -76,7 +86,7 @@ function wing(x,z,a,w,d,f,n,color=coral,name='',hall=2.12,style=0){
   for(let j=0;j<f;j++){
    box(s*(w/2+.139),j*F+2,-hall/2,.104,2.08,d*.25,0x506a75)
    box(s*(w/2+.2),j*F+2,-hall/2,.061,2.1,.07,steel)
-   if(hall)box(s*w/2,j*F+.632,b-hall/2,.18,1,hall,ivory)
+   if(hall&&style!==6)box(s*w/2,j*F+.632,b-hall/2,.18,1,hall,ivory)
   }
  }
  if(name){
@@ -94,6 +104,7 @@ function link(x,z,w,d,angle=0,f=5){
   if(i<f)for(let s of [-1,1])rail(w,d*.5*s,i*F+.14)
  }
  for(let u of [-.38,0,.38])for(let s of [-1,1]){
+  if(!u&&x===132.8&&s<0)continue
   tiled(u*w,F*f/2,s*d*.5,.32,F*f,.32)
   block(u*w,s*d*.5,.32,.32,F*f)
  }
@@ -123,30 +134,167 @@ function crest(){
  return lit(texture(c,false),{alphaTest:.38})
 }
 function office(){
- lift(.55)
- wing(67,-31.1,-PI/2,44,8.4,5,10,rose,'',1.82)
- wing(54.5,-16.55,PI,18.3,8.78,5,4,rose,'',1.66)
- // Curving portico around the inside corner of the L.
+ // Six open galleries meet the glazed emblem tower. The photo is taken from the bend above the main gate.
+ lift(1.03)
+ wing(67,-31.1,-PI/2,44,8.4,6,8,0xd6b7a6,'',2.08,5)
+ wing(56.65,-16.55,PI,14.32,8.78,6,4,0xd6b7a6,'',1.98,5)
+ space(62.79,-31.08,-PI/2)
+ box(-20.24,11.79,.24,3.96,24.01,.88,0xc9a58f,plates)
+ box(-20.24,23.67,.24,4.23,1.29,1.08,0xceb4a3,plates)
+ letters(-20.24,17.37,.704,2.51,10.21,'办公楼','#f9d784')
+ box(0,23.46,.17,44.25,1.39,.7,0xc8ac99,plates)
+ letters(-4.92,23.52,.546,26.42,.807,'韶关教育精神　厚德笃行　立己树人','#45614d')
+ block(-20.24,.25,3.99,1.05,24.2);space()
+ // Lobby glazing and curved entry shelter. The rear return is estimated.
  for(let i=0;i<15;i++){
-  let a=(i+.5)*PI/30
-  space(63-11.3*Math.cos(a),-21-11.3*Math.sin(a),a-PI/2)
-  box(0,.23,0,1.505,.5,3.49,0xc0b7aa,granite)
-  box(0,4.11,0,1.57,.35,3.57,ivory)
-  box(0,4.4,1.63,1.56,.54,.21,rose)
-  if(i%3===1){cyl(0,2,1.18,.234,4,ivory);block(0,1.18,.46,.46,4)}
+  const a=(i+.5)*PI/30
+  space(63-9.37*Math.cos(a),-21-9.37*Math.sin(a),a-PI/2)
+  box(0,.137,0,1.41,.36,4.9,0xc0b7aa,granite)
+  box(0,4.11,0,1.41,.35,4.82,ivory)
+  box(0,4.41,2.33,1.463,.54,.21,0xc7a390)
+  box(0,1.94,-1.85,.896,3.46,.19,0x3c5860)
+  box(.403,1.87,-1.717,.046,3.47,.09,steel)
+  if(i%3===1){cyl(0,2,1.93,.235,4,ivory);block(0,1.92,.47,.45,4)}
+  block(0,-1.84,.99,.266,4)
   space()
  }
- space(48.71,-16.55,-PI/2)
- box(0,10.52,0,8.88,21.4,6.82,0xbc9986,plates)
- box(0,19.29,0,10.5,.4,8.04,ivory)
- for(let i=0;i<8;i++)box(0,19.67+i*.253,0,9.23,.101,7.21,ivory)
- box(0,21.81,0,10.63,.36,8.32,ivory)
- box(0,24.19,0,5.75,4.62,4.72,0xb89285,plates)
- for(let s of [-1,1])for(let i=0;i<3;i++)box(s*2.89,22.8+i*1.35,0,.123,1.14,4.24,0x466372)
- for(let k of [-1,1])box(0,24,k*2.37,6.04,5.56,.23,0xb79283,plates)
- plane(0,24.11,2.51,4.58,4.25,white,crest())
- for(let i=0;i<5;i++)pane(0,F*i+2.22,3.45,4.57,2.6)
- block(0,0,8.9,6.9,26.76)
+ space(48.67,-20.39,-PI/2-.243)
+ box(0,14.57,0,6.94,29.48,6.41,0xc6a998,plates)
+ for(let s of [-1,1]){
+  box(s*3.486,14.19,0,.21,28.82,5.84,0x4a6a7d)
+  for(let j=1;j<16;j++)box(3.518*s,j*1.832,0,.231,.11,6.03,ivory)
+  for(let t of [-1,1])box(s*3.544,14.63,2.93*t,.232,29.24,.27,0xc2a691,plates)
+ }
+ box(0,29.39,.04,7.25,.25,6.83,0xd2c3b3)
+ plane(0,25.34,3.238,5.5,5.49,white,crest())
+ letters(1.83,21.89,3.246,.79,1.95,'校风','#913233')
+ letters(-.49,18.26,3.249,1.96,9.58,'全实严勤','#9e2825')
+ for(let j=0;j<3;j++)pane(0,2.16+j*F,3.24,4.83,2.84)
+ block(0,0,7.16,6.83,29.51)
+ space()
+}
+// Open diagonal stair from c3a3/efc4, seen through the bridges between the two classroom wings.
+function yardPaving(){
+ // Open to the sky between the two galleries. The tile grid follows the strips in the elevated view.
+ const c=canvas(512,896),cols=74,rows=132,w=512/cols,d=896/rows
+ c.fillStyle='#646c6f';c.fillRect(0,0,512,896)
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+  const e=Math.min(i,cols-i-1),k=Math.min(j,rows-j-1)
+  const blue=(e>=4&&e<16||e>=19&&k<30)&&k>3&&k!==17&&k!==18
+  c.fillStyle=blue?choose(['#5684a3','#58829f','#658fae','#638ca7']):choose(['#bfc1ba','#c6c5be','#d1cfc8'])
+  c.fillRect(i*w+.39,j*d+.39,w-.83,d-.83)
+ }
+ lift()
+ plane(132.77,2.009,-21.85,9.86,17.75,white,lit(texture(c,false)),0,undefined,-PI/2)
+ // The gold motto runs along the inner face of each second-storey gallery.
+ for(let [x,s,str] of [[127.938,1,'学会合作'],[137.57,-1,'学会学习']]){
+  for(let j=1;j<5;j++){
+   const y=j*F+1.35
+   box(x,y+.051,-22.31,.159,.384,17.335,ivory,tile)
+   for(let i=0;i<48;i++)box(x,y+1.116,-30.87+i*.36,.032,.211,.035,steel)
+   box(x,y+1.019,-22.335,.082,.047,17.335,ivory)
+  }
+  for(let [i,t] of [...str].entries())letters(x+.063*s,F+2.38,-22.14+s*(1.5-i)*3.02,1.484,.899,t,'#997039',s*PI/2)
+ }
+ // A low noticeboard occupies the solid portion under the first half landing.
+ box(132.774,2.927,-31.026,3.464,1.182,.144,0x9c2f29)
+ box(132.774,2.925,-30.935,3.343,1.048,.038,0xf6eadd)
+ for(let j=0;j<5;j++)box(132.774,2.602+.152*j,-30.91,2.993-j*.168,.048,.035,0xad7561)
+}
+function studyCourt(){
+ yardPaving()
+ const h=5*F,{base,start,end,flight,n,half,south,north,outside,centres}=Y
+ const mid=(start+end)/2,span=north-south,centre=(north+south)/2
+ const mat=0xb7b7ae
+ const beam=(x,y,z,w,h,d)=>tiled(x,y,z,w,h,d)
+ function alongZ(x,a,b,y){
+  const z=(a+b)/2,w=b-a
+  beam(x,y+.386,z,.156,.801,w)
+  box(x,y+.801,z,.212,.072,w,0xeceae0)
+  rod(x,y+1.056,a,x,y+1.056,b,.038,ivory)
+  for(let i=0,k=Math.ceil(w/.241);i<k;i++)box(x,y+.917,a+(i+.5)*w/k,.031,.236,.031,ivory)
+ }
+ function alongX(x,w,y,z){
+  beam(x,y+.377,z,w,.854,.159)
+  box(x,y+.837,z,w,.072,.204,0xeceae0)
+  rod(x-w/2,y+1.058,z,x+w/2,y+1.058,z,.036,ivory)
+  for(let i=0,k=Math.ceil(w/.266);i<=k;i++)box(x-w*.5+w*i/k,y+.961,z,.031,.222,.031,ivory)
+ }
+ lift()
+ // Galleries flank an open court. Their parapets stop before the stair openings.
+ for(const x of [south,north]){
+  const a=centres[0]+half+.088,b=centres[1]-half-.088
+  for(const z of [outside[0]+.12,a,-25.03,-18.71,b,outside[1]-.12]){
+   beam(x,base+h/2,z,.262,h,.263)
+   block(x,z,.252,.253,base+h)
+  }
+  for(let j=1;j<5;j++)alongZ(x,a,b,base+j*F)
+ }
+ for(let j=0;j<5;j++){
+  const y=base+j*F
+  if(j)alongZ(north,-52.9,outside[0],y)
+  else box(north,y-.008,-44.33,.154,.116,17.14,0xe0d2ca)
+ }
+ for(let z=-51.84;z< -36;z+=5.22)beam(north,base+h/2,z,.271,h,.294)
+ // Both stacks rise towards +X (north), with an outside return corridor on each floor.
+ for(const [i,z] of centres.entries()){
+  const s=i?1:-1,out=outside[i],edge=z+s*half,depth=Math.abs(out-edge),side=(out+edge)/2
+  for(let j=0;j<5;j++){
+   const y=base+j*F
+   if(j){
+    beam(centre,y-.139,side,span+.24,.278,depth+.044)
+    slab(centre,side,span,depth,y+.002,0xc8b7a4,granite,0,3)
+    alongX(centre,span,y,out)
+   }else box(centre,y-.124,side,span+.05,.245,depth+.057,0xc6bdb2,cement)
+   // End landings meet the two open corridors across their full width.
+   for(let [lo,hi] of [[south-.035,start],[end,north+.035]]){
+    beam((lo+hi)/2,y-.116,z,hi-lo+.02,.232,2*half+.065)
+    if((lo===end&&j===0)||(lo<start&&j===4))alongZ(lo===end?lo:hi,z-half,z+half,y)
+   }
+   // Rail along the return corridor, above the final run only.
+   if(j===4){alongX(mid,end-start,y,edge);continue}
+   for(let k=0;k<2;k++){
+    const x=k?end-flight:start,b=y+k*F/2,m=x+flight/2
+    steps(x,z,1,0,n,flight/n,2*half-.071,b-.032,b+F/2-.032,0xc8bfb4,.254)
+    const a=Math.atan2(F/2,flight),len=Math.hypot(flight,F/2)
+    put(new T.BoxGeometry(),m,b+F*.25-.187,z,len+.089,.216,2*half+.126,ivory,tile,0,0,a,true)
+    for(let v of [z-half,z+half]){
+     put(new T.BoxGeometry(),m,b+F*.25+.326,v,len+.168,.987,.153,ivory,tile,0,0,a,true)
+     rod(x,b+1.042,v,x+flight,b+F/2+1.042,v,.041,steel)
+    }
+   }
+   beam(mid,y+F*.5-.112,z,end-start-2*flight+.035,.224,2*half+.144)
+   for(let v of [z-half,z+half]){
+    beam(mid,y+F*.5+.351,v,1.562,.926,.153)
+    box(mid,y+F*.5+1.042,v,1.47,.07,.089,steel)
+   }
+  }
+  beam(centre,base+h-.247,(z-s*half+out)/2,span+.42,.34,Math.abs(out-z+s*half)+.53)
+  // The high end of the first flight stays open as a passage into the courtyard.
+  box((start+Y.pass)/2,base+.22,z,Y.pass-start,.424,2*half-.046,mat,cement)
+  if(!i)letters(centre,base+3*F+.38,out-.105,5.13,.836,'实 益 楼','#d9c792',PI)
+ }
+ space()
+ // A four-step plinth with a shallow centre ramp.
+ lift();space(plazaStep.x,plazaStep.z,0)
+ for(let s of [-1,1]){
+  steps(s*3.25,-1.83,0,1,4,1.83/4,3.67,1.35,1.97,0xb9a399)
+  box(3.266*s,1.67,.5,3.764,.656,1.01,0xd9c9b9,granite)
+  rod(1.36*s,1.464,-4.86,1.36*s,2.084,.94,.084,0xc1ad92,undefined,4)
+ }
+ put(new T.BoxGeometry(),0,1.615,-1.96,2.67,.168,5.87,0xe2d3bf,cement,0,-.1065,0,true)
+ space()
+ lift(1.35)
+ space(123.7,-36.55,PI)
+ // Openwork concrete screen on the short end, with a storied square grid.
+ box(0,h*.5,.12,7.76,h,.33,0x8a8781,cement)
+ for(let i=0;i<=4;i++)box(-3.82+i*1.91,h*.5,.38,.132,h,.348,ivory,tile)
+ for(let j=0;j<=9;j++)box(0,j*2.103,.38,7.86,.127,.347,ivory,tile)
+ for(let j=0;j<9;j++)for(let i=0;i<4;i++){
+  let x=-3.82+i*1.91,y=.08+j*2.103
+  for(let a of [-1,1])rod(x,y+(a>0?0:1.967),.533,x+1.91,y+(a>0?1.967:0),.533,.045,ivory,undefined,5)
+ }
+ block(0,.32,7.86,.53,h)
  space()
 }
 function laboratory(){
@@ -243,16 +391,16 @@ function senior(){
 }
 function media(){
  // Survey approximation from the four satellite roof fingers, an open polygonal atrium and south entrance.
- lift(7.15)
+ lift(mediaDeck)
  const points=[[163,-152],[169,-164],[180.7,-169.8],[190.6,-169],[193,-160.4],[183.4,-151.5],[171,-149.9],[163,-152]]
  for(let i=1;i<points.length;i++){
   let [x,z]=points[i-1],[X,Z]=points[i],a=Math.atan2(z-Z,X-x)
-  wing((x+X)/2,(z+Z)/2,a,Math.hypot(x-X,z-Z)+2.1,7.2,5,3,0xba6b61,'',1.54,4)
+  wing((x+X)/2,(z+Z)/2,a,Math.hypot(x-X,z-Z)+2.1,7.2,5,3,i===1?0xe5e6e5:0xba6b61,'',1.54,4)
  }
  for(let [x,z,a,w] of [[163,-168,.91,12.7],[176,-141.72,-PI/2,13.7],[193,-148,-.97,14],[190.8,-181,-PI/2,18]]){
-  wing(x,z,a,w,9.62,5,3,0xbe6461,'',0,4)
+  wing(x,z,a,w,9.62,5,3,x===163?0xe6e7e4:0xbe6461,'',0,4)
  }
- space(158.93,-150.34,-1.093)
+ space(mediaFrame.x,mediaFrame.z,mediaFrame.a)
  block(0,0,14.9,8,20)
  box(0,9.63,-1,14.46,19.3,5,0x0d4878)
  for(let j=-4;j<=4;j++)box(j*1.62,9.39,1.58,.075,18.81,.14,0x163954)
@@ -263,10 +411,16 @@ function media(){
   cyl(s*3.42,9.03,3.64,.25,17.97,0xd4cbb5)
   letters(s*4.56,18.67,4.145,5.33,2.11,s===-1?'全 实':'严 勤','#fcd777')
  }
- space(160.34,-147.51,-1.093)
- cyl(0,20.009,0,4.36,2.14,0xc3c7c6,4.36,48)
+ // The dome is centred on the same local u=0 as the glazed entrance and its paired columns.
+ // Its drum stands on a continuous roof slab instead of intersecting the front fascia.
+ box(0,19.28,-1.72,14.66,.315,10.916,0xe1e0d8,cement)
+ const dome=mediaFrame.at(0,-1.43)
+ space(...dome,mediaFrame.a)
+ cyl(0,19.615,0,4.618,.483,0xd6d5cc,4.618,48)
+ cyl(0,20.129,0,4.36,1.793,0xc3c7c6,4.36,48)
+ for(let i=0;i<36;i++)cyl(Math.sin(i*PI/18)*4.355,20.419,Math.cos(i*PI/18)*4.355,.042,1.131,0xe6e4dd,.042,6)
  cyl(0,21.012,0,4.53,.3,0x86453d,4.53,48)
- sphere(0,21.02,0,4.24,0x8a8f99,plain,4.09,4.24,32)
+ put(new T.SphereGeometry(1,36,12,0,2*PI,0,PI/2),0,21.02,0,4.24,4.09,4.24,0x90969d)
  for(let j=0;j<16;j++){
   let a=j*PI/8,u=Math.cos(a)*4.28,v=Math.sin(a)*4.28
   for(let k=0;k<7;k++){
@@ -274,9 +428,9 @@ function media(){
    rod(u*Math.cos(t),21+4.14*Math.sin(t),v*Math.cos(t),u*Math.cos(r),21+4.14*Math.sin(r),v*Math.cos(r),.052,0x4d5662)
   }
  }
- space(158.93,-150.34,-1.093)
+ space(mediaFrame.x,mediaFrame.z,mediaFrame.a)
  box(0,4.22,4.64,14.25,.44,4.5,ivory)
- space()
+ space();lift();mediaGarden()
 }
 function assembly(){
  lift(4.15)
@@ -312,6 +466,18 @@ function assembly(){
  letters(0,17.18,1.045,7.72,1.01,'综 合 楼')
  space()
  lift(7.15)
+ // The uphill wing is carried on a retaining base down to parking level.
+ space(223.2,-31.45,1.004)
+ box(0,-3.983,0,46.64,8.19,10.091,0xa2a094,cement)
+ for(let i=0;i<15;i++){
+  const u=-21.75+i*3.105
+  box(u,-3.914,5.069,3.036,7.853,.171,0x767d7d,plates)
+  box(u,9.495,5.21,3.028,18.711,.284,0x47616b,glass)
+  for(let j=0;j<10;j++)box(u,.383+1.862*j,5.39,3.107,.066,.101,0x717b7e)
+  box(u+1.521,9.382,5.39,.101,19.16,.095,0x72797c)
+ }
+ for(let u of [-22.85,22.85])box(u,9.413,5.49,.943,19.1,.421,0xc5876f,plates)
+ space()
  wing(223.2,-31.45,1.004,46.66,10.1,5,10,0x7d919e,'',0)
  wing(207.45,-31.55,-PI/2,24.4,8.57,5,5,0x92a09f,'',0)
  link(238,-60.63,10,2.48,-PI/2,4)
@@ -321,15 +487,75 @@ export function halls(finish){
  lift(1.35)
  wing(93.26,-38.1,-PI/2,51.25,9.12,5,12,0xc87954,'全 德 楼',2.12,4)
  stairBay(93.22,-15.03,0,9.13,5.39,5,0xe4c0ab)
- link(104.18,-16.31,13.3,3.56)
+ annexLink()
  finish?.('全德楼')
- wing(123.82,-22.65,-PI/2,27.58,7.93,5,6,rose,'',1.92,4)
+ lift(Y.base-.25)
+ wing(123.82,-22.65,PI/2,27.58,7.93,5,6,0xe6dbd6,'',1.92,6)
  wing(114.75,-12.8,PI,11,8.85,5,3,rose,'',1.83)
- wing(142.95,-30.6,-PI/2,44.6,10.43,5,10,0xc7917b,'实 益 楼',2.12,4)
- link(132.8,-33.6,10.73,5.19);link(132.8,-11.03,10.63,5.08)
+ wing(142.95,-30.6,-PI/2,44.6,10.43,5,10,0xe0d2ca,'',2.12,6)
+ studyCourt()
  finish?.('实益楼与附楼连廊')
  laboratory();finish?.('弧廊实验楼')
  media();finish?.('电教楼与观测穹顶')
  assembly();finish?.('综合楼与天窗')
  senior();finish?.('勤进楼与入口平台')
+}
+
+// OSM 1471531274 turns through a right angle. View 3b53 shows solid tile upstands,
+// a horizontal bend and tubular rails. There are no steps on this link.
+function annexLink(){
+ const h=F*5
+ space(104.82,-24.425,.00941)
+ for(let j=1;j<=5;j++){
+  const y=j*F
+  box(0,y-.054,0,14.36,.346,3.821,ivory)
+  box(0,y-.284,0,14.36,.191,3.536,0xdcd9d1)
+  if(j<5){
+   tiled(7.105,y+.536,-.055,.18,.921,3.556)
+   for(let k=0;k<=14;k++)box(7.105,y+1.136,-1.817+k*.25,.041,.263,.041,ivory)
+   for(let dy of [1.096,1.278])rod(7.105,y+dy,-1.834,7.105,y+dy,1.683,.039,ivory)
+  }
+  for(let s of [-1,1]){
+   const z=1.826*s
+   tiled(0,y-.141,z,14.093,.506,.254)
+   if(j===5)continue
+   const left=-7.02,right=s<0?7.104:4.67,w=right-left,u=(left+right)/2
+   tiled(u,y+.536,z,w,.922,.174)
+   box(u,y+1.023,z,w+.03,.084,.237,0xf3efe8)
+   for(let dy of [1.094,1.278])rod(left,y+dy,z,right,y+dy,z,dy<1.18?.023:.044,ivory,undefined,7)
+   for(let i=0,n=Math.floor(w/.294);i<=n;i++)box(left+i*w/n,y+1.146,z,.03,.266,.032,ivory)
+  }
+ }
+ for(let u of [-6.741,-1.036,4.658,7.075])for(let s of [-1,1]){
+  if(u>7&&s===1)continue
+  tiled(u,h/2,1.775*s,.412,h,.414)
+  block(u,1.775*s,.407,.418,h)
+ }
+ // Continuous level return towards the annex. Clear ground underneath except at the columns.
+ space(110.704,-19.862,0)
+ for(let j=1;j<=5;j++){
+  const y=j*F
+  box(0,y-.054,0,2.647,.346,5.719,ivory)
+  box(0,y-.284,0,2.537,.191,5.715,0xdcd9d1)
+  for(const k of [-1,1]){
+   const x=1.238*k
+   tiled(x,y-.139,0,.237,.508,5.653)
+   if(j===5)continue
+   tiled(x,y+.536,0,.177,.922,5.653)
+   box(x,y+1.023,0,.237,.084,5.651,0xf3efe8)
+   for(let dy of [1.094,1.278])rod(x,y+dy,-2.845,x,y+dy,2.826,dy<1.18?.023:.044,ivory)
+   for(let a=-2.71;a<2.86;a+=.292)box(x,y+1.146,a,.031,.266,.032,ivory)
+  }
+ }
+ for(let x of [-1.235,1.235]){
+  tiled(x,h/2,2.417,.348,h,.346)
+  block(x,2.417,.341,.344,h)
+ }
+ space()
+ for(let [x,z] of [[103.08,-34.38],[111.53,-33.695]]){
+  cyl(x,.111,z,1.151,.208,0x8c8273,1.151,18,cement)
+  cyl(x,.222,z,1.034,.048,0x667e4d,1.034,18,cement)
+  block(x,z,2.09,2.054,.28)
+  shadeTree(x,z,x>110?1.194:1.423)
+ }
 }

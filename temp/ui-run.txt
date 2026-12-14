@@ -1,0 +1,59 @@
+Ready 2776 [
+  [ '/demo/', 15942 ],
+  [ '/demo/config.js', 210 ],
+  [ '/demo/play.js', 35303 ],
+  [ '/demo/modules/chunk-KWGHFFKW.js', 83907 ],
+  [ '/demo/modules/chunk-EVSZTOHY.js', 919288 ],
+  [ '/demo/assets/sky-BKSF3VEB.jpg', 226481 ],
+  [ '/demo/assets/road-DLSMY3E2.jpg', 496147 ],
+  [ '/demo/assets/concrete-ZTKA6M2D.jpg', 156694 ],
+  [ '/demo/modules/townModel-3RHAUHRV.js', 40857 ],
+  [ '/demo/modules/chunk-GQO46GGJ.js', 33529 ]
+]
+Switched [
+  [ '/demo/', 15942 ],
+  [ '/demo/config.js', 210 ],
+  [ '/demo/play.js', 35303 ],
+  [ '/demo/modules/chunk-KWGHFFKW.js', 83907 ],
+  [ '/demo/modules/chunk-EVSZTOHY.js', 919288 ],
+  [ '/demo/assets/sky-BKSF3VEB.jpg', 226481 ],
+  [ '/demo/assets/road-DLSMY3E2.jpg', 496147 ],
+  [ '/demo/assets/concrete-ZTKA6M2D.jpg', 156694 ],
+  [ '/demo/modules/townModel-3RHAUHRV.js', 40857 ],
+  [ '/demo/modules/chunk-GQO46GGJ.js', 33529 ],
+  [ '/demo/modules/school-LL275VWA.js', 76309 ]
+]
+rail {
+  school: false,
+  aerial: true,
+  px: 76.12,
+  pz: -25.84,
+  rot: 3.411,
+  pitch: -0.79,
+  first: false,
+  time: 0.8465999999999992,
+  fps: NaN,
+  progress: 0,
+  render: { frame: 121, calls: 823, triangles: 706062, points: 0, lines: 0 },
+  topDeck: true,
+  valid: true,
+  height: 0.018,
+  cam: [ 107.4050477602162, 120.25520424147645, -139.14228143126286 ]
+}
+jump 170 {
+  school: false,
+  aerial: false,
+  px: -100.31454545454545,
+  pz: 327.2572665429808,
+  rot: 3.411,
+  pitch: 0.035,
+  first: false,
+  time: 1.074799999999998,
+  fps: 33.333333333333336,
+  progress: 0,
+  render: { frame: 151, calls: 553, triangles: 293891, points: 0, lines: 0 },
+  topDeck: true,
+  valid: true,
+  height: 2.031301771817535,
+  cam: [ -98.9704364061773, 4.060828907732635, 322.3894260704412 ]
+}

@@ -1,7 +1,9 @@
 import {T,PI,scene,vec,obstacles,newAtlas,env,glass,darkglass} from './base.js'
+import {studyHeight} from './studyDeck.js'
 import {schoolStarts,schoolLabel} from './schoolData.js'
 import {worldHeight,cityName} from './spatial.js'
 import {walkHeight} from './terrain.js'
+import {avenueX,mediaFrame as M,field as F,seniorRoad as H} from './campusLevels.js'
 import {chartHit,drawMap,siteStarts,groups,where} from './atlas.js'
 export {siteStarts}
 const $=s=>document.getElementById(s)
@@ -31,14 +33,15 @@ function assemble(start){
   const g=o.geometry
   if(!g.boundingSphere)g.computeBoundingSphere()
   const b=o.isInstancedMesh?o.boundingSphere:g.boundingSphere
+  // Layer 1 remains visible from the street and to the sun, but is absent from the river reflection.
+  if(o.userData.maxDistance||g.userData.farCount||o.material?.transparent||o.material?.isMeshBasicMaterial&&b.radius<129)o.layers.set(1)
   meshes.push({o,x:b.center.x,z:b.center.z,r:b.radius,max:o.userData.maxDistance||0,cast:o.castShadow})
  })
  return {root,grid:index(obstacles.splice(0)),meshes,viewX:Infinity,viewZ:Infinity,viewH:-1}
 }
-export function setupSites(start,s,r){
- sun=s;renderer=r
- worlds.push(assemble(start))
- current=worlds[0];current.root.visible=true
+let buildCity,stopMoving
+export function setupSites(s,r,makeCity,stop){
+ sun=s;renderer=r;buildCity=makeCity;stopMoving=stop
  ambient=scene.children.find(o=>o.isHemisphereLight)
 }
 export function collisionSet(x,z){return current.grid.get(Math.floor(x/6)*2048+Math.floor(z/6))||[]}
@@ -50,6 +53,8 @@ export function culling(x,z,aerial=false){
   const dx=x-item.x,dz=z-item.z,d=dx*dx+dz*dz
   const limit=max?(coarse?.84:1)*max:school?(aerial?613:coarse?328:455):coarse?568:727
   o.visible=d<(r+limit)**2
+  const g=o.geometry
+  if(g.userData.farCount)g.setDrawRange(0,d>(r+(coarse?56:82))**2?g.userData.farCount:Infinity)
   if(cast)o.castShadow=d<(r+(coarse?135:172))**2
  }
 }
@@ -65,7 +70,7 @@ function reflection(){
   if(o.isMesh&&(o.material===glass||o.material===darkglass||o.isReflector||o.isSkinnedMesh||o.material?.transparent))hide.push(o)
  })
  for(let o of hide)o.visible=false
- const cc=new T.CubeCamera(.7,1200,env)
+ const cc=new T.CubeCamera(.7,1200,env);cc.layers.enable(1)
  if(school)cc.position.set(227,13.92,-104)
  else cc.position.set(-1,3.75,1.48)
  renderer.shadowMap.needsUpdate=true
@@ -75,20 +80,32 @@ function reflection(){
 }
 export async function setSite(v,after=()=>{}){
  if(loading)return false
- if(school===v){after();return true}
+ if(current&&school===v){after();return true}
+ stopMoving()
  const start=scene.children.length
- if(v&&!worlds[1]){
-  loading=true;$('status').textContent='正在构建北江中学校园…';$('boot').hidden=false
-  await next()
+ if(!worlds[+v]){
+  loading=true
+  const pause=async title=>{$('status').textContent=title+'…';await next()}
+  $('boot').hidden=false
+  await pause(v?'正在构建北江中学校园':'正在构建韶关东站')
   try{
-   const {campusModel}=await import('./school.js')
-   await next()
-   newAtlas();await campusModel(async title=>{$('status').textContent=title+'…';await next()});worlds.push(assemble(start))
+   newAtlas(v)
+   if(v){
+    const {campusModel}=await import('./school.js')
+    await next();await campusModel(pause)
+   }else await buildCity(pause)
+   worlds[+v]=assemble(start)
   }catch(e){
-   console.error(e);loading=false;$('boot').hidden=true;notify('校园资源加载失败，请重试');return false
+   loading=false
+   if(!current)throw e
+   for(let obj of scene.children.slice(start)){obj.removeFromParent();obj.geometry?.dispose()}
+   obstacles.length=0
+   console.error(e);$('boot').hidden=true;notify('区域资源加载失败，请重试');return false
   }
  }
- $('toast').hidden=true;school=v;current.root.visible=false;current=worlds[+v];current.root.visible=true
+ $('toast').hidden=true;school=v
+ if(current)current.root.visible=false
+ current=worlds[+v];current.root.visible=true
  oldX=-999;oldZ=-999
  ambient.intensity=v?1.55:1.45
  $('district').textContent=v?'广东北江中学':'韶关东站';$('other').textContent=v?'去东站':'去北中'
@@ -101,10 +118,16 @@ export async function setSite(v,after=()=>{}){
 }
 export function ground(x,z,top=true){
  if(!school)return worldHeight(x,z,top)
- return walkHeight(x,z)+floorOffset(x,z)
+ const p=studyHeight(x,z,null)
+ return Number.isFinite(p)?p:walkHeight(x,z)+floorOffset(x,z)
 }
 function floorOffset(x,z){
- if(x>311&&z<-60||x>75&&x<145&&z<-178)return .049
+ if(x>311&&z< -60||x>298&&z<-125&&Math.abs(F.u(x,z))<=90.2&&Math.abs(F.v(x,z))<=48.1)return .049
+ if(x>=199.4&&x<=227.36&&z<-65.53&&z>=-142.61)return .023
+ if(x>111&&x<223&&z<-95&&z>-157&&Math.abs(H.v(x,z))<3.88&&H.u(x,z)>-.67)return .023
+ if(x>95&&x<181&&z<-101&&z>-176&&Math.abs(M.u(x,z))<19.3&&M.v(x,z)>2&&M.v(x,z)<39)return .029
+ if(x>65&&x<145&&z< -98&&z> -257&&Math.abs(x-avenueX(-z))<4.29)return .023
+ if(x>75&&x<175&&z<-178)return .034
  if(x<110&&z< -58&&z> -158)return .043
  return .018
 }

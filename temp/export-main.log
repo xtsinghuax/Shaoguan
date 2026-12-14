@@ -1,0 +1,30 @@
+station 53540 [ 135.235, 19.87, 54.805 ] size 8751104
+_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (165)
+info: station.glb (8.75 MB) → station.glb (6.25 MB)
+square 387866 [ 563.358, 49.56, 251.193 ] size 49776376
+_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (893)
+info: square.glb (49.78 MB) → square.glb (17.58 MB)
+qujiang 409984 [ 1442.495, 31.808, 1948.92 ] size 37734476
+; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (1711)
+info: qujiang.glb (37.73 MB) → qujiang.glb (13.6 MB)
+town 426585 [ 1377.642, 97.782, 1390.74 ] size 44817844
+ORD_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (4198)
+info: town.glb (44.82 MB) → town.glb (19.34 MB)
+railway 39463 [ 1078.24, 12.42, 216.291 ] size 9032528
+_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (591)
+info: railway.glb (9.03 MB) → railway.glb (6.52 MB)
+eastgate 217358 [ 178.508, 37.372, 219.201 ] size 23819304
+out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (451)
+info: eastgate.glb (23.82 MB) → eastgate.glb (10.98 MB)

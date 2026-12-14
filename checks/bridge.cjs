@@ -1,4 +1,4 @@
-const {execute}=require('./testkit.cjs')
+const {execute}=require('./testkit.cjs'),records=[]
 const esbuild=require('esbuild')
 esbuild.buildSync({entryPoints:['spatial.js'],bundle:true,platform:'node',outfile:'temp/spatial.cjs'})
 const S=require('../temp/spatial.cjs')
@@ -23,6 +23,7 @@ execute(async({page,pause,shot,state,assert,ms})=>{
    return {total,rise,err,low,x:last.px,z:last.pz}
   })
   await page.keyboard.up('w');await page.keyboard.up('Shift')
+  records.push({type:'walk',side,dir,...result})
   console.log('Walk',side,dir,result)
   assert(result.err===0&&result.low===0&&result.rise<.221&&result.total>403)
  }
@@ -41,6 +42,7 @@ execute(async({page,pause,shot,state,assert,ms})=>{
    return {low,rise,err,min,max,x:last.px}
   })
   await page.keyboard.up('w');console.log('Underpass',x,z,r)
+  records.push({type:'underpass',x0:x,z0:z,...r})
   assert(r.x-x>expect&&r.low>100&&r.err===0&&r.rise<.21)
  }
  if(!process.argv.includes('--quick')){
@@ -49,5 +51,6 @@ execute(async({page,pause,shot,state,assert,ms})=>{
    await page.evaluate(a=>demo.set(...a),pos);await shot(i)
   }
  }
+ require('fs').writeFileSync('temp/bridge.json',JSON.stringify(records,null,2))
  console.log('PASS')
 })

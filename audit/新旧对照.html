@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韶关漫步 · 实景重构对照</title>
+<style>
+*{box-sizing:border-box}body{--ink:#153831;--line:#cdd7cf;margin:0;color:var(--ink);background:#f4f5ef;font:16px/1.6 "Microsoft YaHei",sans-serif}main{max-width:1370px;margin:auto;padding:29px 4vw 20px}header,footer,.control{display:flex;align-items:center;justify-content:space-between;gap:1rem}header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}strong{display:block;font-size:13px;letter-spacing:.18em;color:#57746b}h1{font-size:clamp(23px,3vw,34px);margin:3px 0 0;line-height:1.35}button,select{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--ink);color:#fff}select{font-weight:600;max-width:61vw}#count{font:15px monospace;color:#537772;margin-right:16px;white-space:nowrap}figure{margin:0 0 13px;aspect-ratio:16/9;position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:#173e38;--x:48%;cursor:ew-resize;touch-action:pan-y}img{width:100%;position:absolute;inset:0;pointer-events:none}#left{clip-path:inset(0 calc(100% - var(--x)) 0 0)}#split{height:100%;background:#fff;width:2px;position:absolute;left:var(--x);transform:translateX(-50%);box-shadow:0 0 5px #19362a55}#split:after{content:"‹　›";font-size:19px;position:absolute;background:white;top:50%;left:1px;transform:translate(-50%,-50%);border-radius:50%;text-align:center;width:41px;line-height:41px;box-shadow:0 1px 12px #1722222b}b{position:absolute;top:18px;left:18px;padding:5px 14px;border-radius:6px;background:#102d2bd9;color:white;letter-spacing:.065em;font-size:14px}b+ b{left:auto;right:18px;color:#ffe1aa}input{flex:1;min-width:32px;accent-color:#1c6552}p{margin:0}aside{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.control{margin:16px 0 22px}.control button{font-size:14px;padding:6px 13px}footer{font-size:13px;color:#536b64;align-items:flex-start;border-top:1px solid var(--line);padding-top:13px}a{color:#326956}#caption{font-size:17px;font-weight:600}#instructions{color:#59746b;font-size:13px}.headline{display:flex;align-items:baseline;justify-content:space-between;gap:10px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c37b16;outline-offset:2px}
+@media(max-width:700px){header,footer{align-items:start;flex-direction:column;gap:10px}main{padding:19px 4vw}header{margin-bottom:14px}b{font-size:11px;padding:3px 7px;top:7px;left:8px}b+ b{right:8px}.headline{display:block}.control{gap:8px}#caption{font-size:15px}.control button{font-size:12px;padding:6px}#count{margin-right:5px}#split:after{font-size:14px;width:31px;line-height:31px}aside{gap:4px}button,select{font-size:14px;padding:6px}#instructions{font-size:12px}}
+</style></head>
+<body><main><header><div><strong>韶关漫步　/　实景重构</strong><h1>同机位对照</h1></div>
+<aside><span id="count"></span><button id="prev" aria-label="上一张">←</button><select aria-label="选择对照地点" id="location"></select><button id="next" aria-label="下一张">→</button></aside></header>
+<figure><img id="right" alt="V2 重构场景"><img id="left" alt="V1 原场景"><b id="tag1">V1　原版</b><b id="tag2">V2　重构</b><div id="split"></div></figure>
+<div class="headline"><p id="caption" aria-live="polite"></p><p id="instructions">左右拖动图片对照，或用下方滑杆</p></div>
+<div class="control"><button id="old">只看原版</button><input type="range" aria-label="两版分界" min="0" max="100" value="48" step=".1"><button id="both">对半</button><button id="now">只看新版</button></div>
+<footer><p>两版均为本地三维程序截图。人物平面坐标与朝向相同，脚下高程和遇墙回缩会影响实际取景。<br>建筑和地形含估算，原始照片及视频未收入对照页。</p><p>地图 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a><br>天空和路面 <a href="https://polyhaven.com">Poly Haven</a> · CC0</p></footer></main>
+<script>
+const list=[["fore","站前广场",0,[-2.05,46.3,0,0.055],"展板、站房、雨棚及广场动线"],["street","站南路",0,[80.61,64.3,0.25,0.026],"沿街商铺、树池和站区设施"],["river","浈江东岸",0,[18.67,183.95,-2.48,-0.034],"曲江桥、两岸驳岸和西岸城区"],["bus","公交站场",0,[-39.85,58.8,-1.51,-0.07],"候车区、站台和街面"],["gate","学校正门",1,[-5.73,15.53,0.356,0.113],"进校轴线、门前网格线和绿化"],["lake","未来湖",1,[47.47,-75.86,0.138,0.047],"居住楼立面、梯井和湖岸棕榈"],["office","办公楼",1,[20.6,-31.5,1.507,0.306],"六层外廊、校徽塔与入口坡地花坛"],["lab","实验楼",1,[152.26,-98.64,2.342,0.261],"弧廊、转角和开敞楼梯间"],["court","实益楼",1,[132.96,-52.41,3.142,0.246],"连廊、外楼梯、花格和地面坡道"],["food","敬廉楼",1,[93.92,-234.01,-0.712,0.133],"波形屋面、百叶、蓝色球场"],["book","北江书院",1,[303.83,-236.81,-0.036,0.221],"中间花带、分向石阶和书院前墙"],["gym","体育馆侧门",1,[203.29,-269.51,-2.349,0.083],"外廊、台阶、不锈钢扶手和黄线"],["senior","勤进楼",1,[205.6,-103.74,1.57,0.147],"中间凹入、入口玻璃和两侧楼身"],["dome","电教楼",1,[133.68,-139.3,1.137,0.261],"平地花坛、两侧弧梯和地面层入口"]],el=id=>document.getElementById(id),box=document.querySelector('figure'),sel=el('location'),knob=document.querySelector('input')
+let idx=0
+list.forEach((v,i)=>sel.add(new Option((v[2]?'北中 · ':'站区 · ')+v[1],i)))
+function render(n){
+ idx=(n+list.length)%list.length;sel.value=idx
+ const [id,title,,p,desc]=list[idx]
+ el('left').src='images/V1-'+id+'.jpg';el('right').src='images/V2-'+id+'.jpg'
+ el('count').textContent=String(idx+1).padStart(2,'0')+' / '+list.length
+ el('caption').textContent=title+'　·　'+desc
+}
+function show(n){
+ const v=Math.min(100,Math.max(0,n));box.style.setProperty('--x',v+'%');knob.value=v
+ el('tag1').hidden=v<21;el('tag2').hidden=v>79;el('split').hidden=v===100||!v
+}
+function drag(e){const r=box.getBoundingClientRect();show((e.clientX-r.left)/r.width*100)}
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);drag(e)}
+box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))drag(e)}
+knob.oninput=()=>show(+knob.value);el('prev').onclick=()=>render(idx-1);el('next').onclick=()=>render(idx+1);sel.onchange=()=>render(+sel.value)
+el('old').onclick=()=>show(100);el('now').onclick=()=>show(0);el('both').onclick=()=>show(50)
+document.onkeydown=e=>{if(e.target===sel||e.target===knob)return;if(e.key==='ArrowLeft')render(idx-1);if(e.key==='ArrowRight')render(idx+1)}
+render(10)
+</script></body></html>

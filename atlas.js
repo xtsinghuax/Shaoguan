@@ -1,4 +1,5 @@
 // Orthographic map controls and artwork share the same metre coordinates as the collision geometry.
+import {academyHill as A,courts as C,library as L,mediaFrame as M,arcAt,eastGate as G,roundV,foreStairs,eastFlights,wingFlights,flowerFlights,flowerV} from './campusLevels.js'
 import {PI,canvas} from './base.js'
 import {campus,outline,lake,zone,gateAngle,schoolStarts} from './schoolData.js'
 import {town,eastEdge,westEdge,blocks,riverside,project,length} from './spatial.js'
@@ -45,6 +46,10 @@ function makePlan(school){
   for(let [x,z,w,d] of [[-10,-41,88,48],[85,-66,64,63],[146,-137,104,131],[116,-321,99,87],[255,-183,32,65]])rect(x,z,w,d,'#e9e4d5')
   path(outline(1471531287),'#f8edda')
   path(outline(1471531294),'#dedccc')
+  path([A.at(-23,39),A.at(23,39),A.at(24,-42),A.at(-24,-42)],'#9fbc8b')
+  path([A.at(0,54),A.at(0,18)],'#e4e1d8',13)
+  path([A.at(0,38),A.at(0,20)],'#719055',2)
+  for(let side of [-1,1])path([A.at(0,18),A.at(side*14.45,18),A.at(side*14.45,6)],'#ece4cf',4.5)
   path([[275,-119],[260,-60],[289,-75],[311,-123],[296,-154]],'#aac69c')
   path([[273,-234],[286,-289],[335,-283],[318,-238]],'#a7bf97')
  }else{
@@ -69,8 +74,38 @@ function makePlan(school){
   if(w)path(o.p,k==='steps'?'#b99976':light,w)
  }
  if(school){
+  path([G.at(-31.47,12.4),G.at(37.7,12.4),G.at(37.7,26.32),G.at(-31.47,26.32)],'#ebcba4')
+  path([G.at(0,11),G.at(0,-7)],light,24)
+  path([G.at(0,-7),G.at(0,-51)],'#e9e4d8',15)
+  path([G.at(0,-52),G.at(0,-119)],light,11.4)
+  path([G.at(-10,0),G.at(10,0)],'#64746e',3)
+  for(let [v,r,n] of eastFlights)path([G.at(-7,v-r*n/2),G.at(7,v-r*n/2)],'#b99e79',4.41)
+  for(let u of foreStairs)path([G.at(u,26.32),G.at(u,31.16)],'#c29872',7.5)
+  for(let a of wingFlights)path([a.at(0,0),a.at(a.d,0)],'#e8d8bc',3.9)
+  for(let v of [12,16.6,22.9,28.8])path([G.at(-83,v),G.at(-37,v)],'#bbb8ad',v===22.9?5.1:2.5)
+  for(let [r,c] of [[9.9,'#a4a7a3'],[8.7,light],[7.2,'#b2b6b4'],[6.2,light],[3,'#678547']]){
+   g.beginPath();g.arc(...G.at(0,roundV),r,0,2*Math.PI);g.fillStyle=c;g.fill()
+  }
+  path([M.at(-6,flowerV),M.at(-43,flowerV)],'#ece5d7',7.7)
+  for(let [u,d,n] of flowerFlights)path([M.at(-u,flowerV),M.at(-u-n*d,flowerV)],'#b89a79',8.7)
+  path(outline(1471531274),'#839e95',3.81)
+  rect(199.4,-142.5,26.8,76.94,'#c9967f')
+  path([[102.6,-167.6],[90.6,-214.4],[80.2,-254.2]],light,7.35)
+  path([[119,-99.8],[217.3,-150.4]],'#dfbf94',8.1)
+  rect(289,-143,13,41,'#74a4bf')
+  g.beginPath();g.roundRect(328,-133.7,40.5,77,20.2);g.fillStyle='#d68478';g.fill()
   path(lake,'#bd7864',5.5);path(lake,blue)
-  for(let o of Object.values(campus))if(o.t.sport){path(o.p,'#c6755f',1.15);path(o.p,'#89b899')}
+  rect(254,-128,29,49,'#9ebe78')
+  path([[251,-103.25],[284,-103.25]],light,3)
+  path([[253.33,-103.25],[256.45,-103.25]],'#b99976',3.5)
+  for(let s of [-1,1]){
+   for(let v of [18,31])path([M.at(s*5.45,v-4.33),M.at(s*13,v-4.33),M.at(s*13,v+4.33),M.at(s*5.45,v+4.33)],'#85a460')
+   path(Array.from({length:21},(_,i)=>M.at(...arcAt(s,i/20))),'#b6956e',3.03)
+  }
+  path([L.at(-8.3,-1),L.at(-8.3,29)],'#e3c795',6.45)
+  path([L.at(-18.64,-7),L.at(-18.64,30)],light,6.9)
+  path([C.at(46.88,68.7),C.at(58.36,68.7)],'#b38f6b',4.58)
+  for(let o of Object.values(campus))if(o.t.sport){path(o.p,'#c6755f',1.15);path(o.p,o.t.sport==='basketball'||o.t.sport==='volleyball'?o.p[0][0]>330&&o.p[0][0]<370?'#72a48b':'#70a6bb':'#89b899')}
   g.save();g.translate(407,-195);g.rotate(.417)
   g.beginPath();g.roundRect(-88,-43,176,86,43);g.strokeStyle='#bf775f';g.lineWidth=9;g.stroke()
   g.strokeStyle=light;g.strokeRect(-53,-33,106,66);g.lineWidth=.7;g.strokeRect(-53,-33,106,66);g.restore()
@@ -101,12 +136,12 @@ function makePlan(school){
 }
 const labels=[
  [['韶关东站',4,-24,29],['浈江大道北',33,146,21,.211],['曲江桥',-80,246,23,-1.39],['公交站场',-52,88,21],['南广场',49,75,22],['站前广场',-2,77,22],['客运东站',-213,124,22],['浈 江',99,245,26],['站南路',85,111,18,-1.54],['站台',-47,-103,20],['安全北路',-143,136,18,-.31]],
- [['未来湖',48,-112,26],['惠民北路',116,25],['体育馆',218,-233],['篮球场',111,-211],['电教楼',177,-155],['实益楼',153,-27],['办公楼',57,-18],['全德楼',86,-49,18,-1.54],['综合楼',203,-29],['勤进楼',239,-108,20,-1.54],['田径场',410,-211,26],['校门',1,-10,17],['实验楼',180,-61],['敬廉楼',58,-294],['宿舍区',155,-317],['校医院',161,-219,18],['志锐广场',119,-62,17],['球场',346,-93,18]],
+ [['未来湖',48,-112,26],['惠民北路',116,25],['体育馆',218,-233],['篮球场',111,-211],['电教楼',177,-155],['实益楼',153,-27],['办公楼',57,-18],['全德楼',86,-49,18,-1.54],['综合楼',203,-29],['勤进楼',239,-108,20,-1.54],['田径场',410,-211,26],['校门',1,-10,17],['实验楼',180,-61],['敬廉楼',58,-294],['北江书院',301,-317,21],['宿舍区',155,-317],['校医室',166,-223,16],['旧图书馆',267,-183,16,1.175],['草坪',270,-119,15],['智睿广场',119,-62,17],['小跑道',348,-93,17],['东校门',310,-24,19],['车棚',252,-6,15]],
  [['浈　 江',15,324,33],['曲 江 桥',-102,359,24,-1.389],['浈江大道北',68,155,22,.214],['解放路',-177,625,21,-1.28],['华美达',-220,484,20],['雍华广场',-45,496,20],['环园路',29,448,19,.137],['滨江步道',-252,414,18],['体育馆',98,593,22],['站前广场',-1,91,22],['站南路',84,99,18],['中山公园',181,649,20]]
 ]
 const offsets=[
  {0:[0,4],1:[0,-1],2:[3,0],8:[27,-3]},
- {2:[-8,-4],3:[5,0],6:[-8,3],9:[0,0],10:[17,13],11:[8,0]},
+ {2:[-8,-4],3:[21,6],6:[-8,3],7:[10,8],9:[0,0],10:[29,-3],11:[8,0],12:[0,6],13:[0,-7],14:[-8,-10],15:[-10,11],16:[8,0],17:[-4,-8],18:[9,-5],19:[8,-10],20:[21,-4],21:[10,5],22:[-8,-9],23:[-27,-11],24:[-1,9],25:[6,6],26:[21,-5],27:[-4,2],28:[-19,24],29:[-10,-8],30:[11,2],31:[2,-1],32:[-6,-1],33:[-2,12]},
  {3:[-8,-14],4:[13,-15]}
 ]
 export function pin(mode,i){

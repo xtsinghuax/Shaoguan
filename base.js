@@ -35,24 +35,28 @@ glass.onBeforeCompile=s=>{
  s.fragmentShader=s.fragmentShader.replace('#include <envmap_fragment>',ref)
 }
 export let sky
-let C, labels=new Map(),signMat,sx,sy,lineH
-export function newAtlas(){
- C=canvas(3072);labels.clear();signMat=basic(texture(C,false),{side:T.DoubleSide,alphaTest:.3})
+let runtime=false
+export const screenScale=()=>runtime?matchMedia('(pointer:coarse)').matches?.5:.75:1
+let C,labels=new Map(),signMat,sx,sy,lineH,labelHeight
+export function newAtlas(campus=false){
+ labelHeight=campus?768:3072
+ const s=screenScale()
+ C=canvas(3072*s,labelHeight*s);C.scale(s,s);labels.clear();signMat=basic(texture(C,false),{side:T.DoubleSide,alphaTest:.3})
  sx=1;sy=1;lineH=0
 }
-newAtlas()
 export function print(s,bg,fg,aspect,sub='',bold=600){
  const k=[s,bg,fg,aspect,sub,bold].join('|')
  if(labels.has(k))return labels.get(k)
+ if(!C)newAtlas()
  let h=Math.max(40,Math.min(96,Math.round(640/aspect))),w=Math.min(900,Math.ceil(h*aspect))
  if(sx+w+4>3072){sx=1;sy+=lineH+6;lineH=0}
- if(sy+h>=3072)newAtlas()
+ if(sy+h>=labelHeight)newAtlas(labelHeight<3072)
  C.fillStyle=bg;C.fillRect(sx-1,sy-1,w+2,h+2)
  C.fillStyle=fg;C.textAlign='center';C.textBaseline='middle'
  C.font=bold+' '+(h*(sub?.52:.68))+'px "Microsoft YaHei",sans-serif'
  C.fillText(s,sx+w*.5,sy+h*(sub?.39:.54),w*.93)
  if(sub){C.font='500 '+h*.19+'px Arial,sans-serif';C.fillText(sub,sx+w*.5,sy+h*.8,w*.89)}
- const rect=[w/3072,h/3072,sx/3072,1-(sy+h)/3072];labels.set(k,rect);sx+=w+5;lineH=Math.max(lineH,h)
+ const rect=[w/3072,h/labelHeight,sx/3072,1-(sy+h)/labelHeight];labels.set(k,rect);sx+=w+5;lineH=Math.max(lineH,h)
  signMat.map.needsUpdate=true;return rect
 }
 export function sign(x,y,z,w,h,s,bg='#12457a',fg='#fff6dc',sub='',ry=0){
@@ -118,14 +122,15 @@ export function block(x,z,w,d,height=10,ry=0,round=false){
 }
 export function disk(x,z,r,h=2){block(x,z,2*r,2*r,h,0,true)}
 const cube=new T.BoxGeometry(),plate=new T.PlaneGeometry(),ball=new T.SphereGeometry(1,16,10),tubes={},spheres={}
-let runtime=false
 export function optimizeWeb(){runtime=true}
 const instances=new Map(), instanceMaterial=new T.MeshLambertMaterial()
 const batches=new Map(), tmp=new T.Object3D(),m3=new T.Matrix3(),pt=new V(),norm=new V(),colour=new T.Color()
 export function emit(g,m,mt,c=white,uv,shadow=true,recv=true){
  if(trans)m=new T.Matrix4().multiplyMatrices(trans.m,m)
  const x=m.elements[12],z=m.elements[14]
- const region=(x>-470&&x<535&&z>-370&&z<760)?(Math.floor((x+25)/55)+','+Math.floor(z/68)):'far'
+ // Opaque road and building surfaces can share larger tiles than foliage and detail.
+ const large=runtime&&!lod&&!mt.alphaTest&&!mt.transparent&&!mt.isMeshStandardMaterial&&mt!==plain
+ const region=(x>-470&&x<535&&z>-370&&z<760)?(Math.floor((x+25)/(large?112:55))+','+Math.floor(z/(large?122:68))):'far'
  // Combine solid trim and window surrounds by tile. The GLB authoring path keeps conventional meshes.
  if(runtime&&g===cube&&mt===plain&&typeof level==='number'&&!uv){
   let e=m.elements
@@ -164,7 +169,15 @@ export function emit(g,m,mt,c=white,uv,shadow=true,recv=true){
   else a.c.push(colour.r,colour.g,colour.b)
  }
  if(indexed)for(let i=0;i<indexed.count;i++)a.i.push(start+indexed.getX(i))
- else for(let i=0;i<P.count;i++)a.i.push(start+i)
+ else if(runtime&&g.userData.farSkip){
+  // Maintain a single vertex buffer. Append the tiny wheel rims at the end of the draw range.
+  let k=0,extra=a.detail??=[]
+  for(let [lo,hi] of g.userData.farSkip){
+   for(;k<lo;k++)a.i.push(start+k)
+   for(;k<hi;k++)extra.push(start+k)
+  }
+  for(;k<P.count;k++)a.i.push(start+k)
+ }else for(let i=0;i<P.count;i++)a.i.push(start+i)
 }
 export function flush(group=scene){
  for(let {pos,colour,shadow,distance} of instances.values()){
@@ -190,6 +203,10 @@ export function flush(group=scene){
     g.setAttribute(k,new T.BufferAttribute(data,3,true))
    }
    else g.setAttribute(k,new T.Float32BufferAttribute(v,s))
+  }
+  if(b.detail){
+   g.userData.farCount=b.i.length
+   for(let v of b.detail)b.i.push(v)
   }
   g.setIndex(b.i)
   const obj=new T.Mesh(g,b.mt);obj.castShadow=b.shadow&&!b.mt.isMeshBasicMaterial;obj.receiveShadow=b.recv

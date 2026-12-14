@@ -1,49 +1,36 @@
 import fs from 'node:fs'
 let f,s;function start(name){f=name;s=fs.readFileSync(name,'utf8').replaceAll('\r','')}function sub(a,b){if(!s.includes(a))throw Error('Missing '+a);s=s.replaceAll(a,b)}function cut(a,b,t=''){let i=s.indexOf(a),j=b?s.indexOf(b,i):s.length;if(i<0||j<0)throw Error('Bad range '+a+' ... '+b);s=s.slice(0,i)+t+s.slice(j)}function done(){fs.writeFileSync(f,s)}
-start('base.js')
-sub('let seed=596871','let seed=596871\nexport function seedModel(id){seed=id>>>0}')
+start('people.js')
+sub('root.userData.pose = (phase=0,amount=0,running=false,time=0) => {','root.userData.pose = (phase=0,amount=0,running=false,time=0,air=0) => {')
+sub('    const motion=saturate(amount), run=!!running','    const motion=saturate(amount)*(1-air*.86), run=!!running')
+sub('      f.dz=-f.s*.093*sin(yaw)-f.z;',`      if(air){
+        // Flex the knees and counterbalance the leading leg with the opposite arm.
+        f.y=mix(f.y,f.s===1?.255:.161,air)
+        f.z=mix(f.z,f.s===1?-.22:.195,air)
+        f.pitch=mix(f.pitch,f.s===1?-.14:-.475,air)
+      }
+      f.dz=-f.s*.093*sin(yaw)-f.z;`)
+sub('const lean=-.018-(run?.185:.039)*motion+breath*.005;', 'const lean=-.018-(run?.185:.039)*motion+breath*.005-air*.064;')
+sub('      elbow.rotation.x=.226+(run?1.018:.139)*motion-s*swing*(run?.215:.143)+breath*.015;',`      elbow.rotation.x=.226+(run?1.018:.139)*motion-s*swing*(run?.215:.143)+breath*.015;
+      if(air){
+        shoulder.rotation.x=mix(shoulder.rotation.x,s>0?-.48:.76,air)
+        shoulder.rotation.z+=air*.27*s
+        elbow.rotation.x=mix(elbow.rotation.x,s>0?.88:1.045,air)
+      }`)
 done()
-start('play.js')
-cut("import {station}","import {insideTown",`import {buildTown} from './townModel.js'
-import {river,wave,water} from './streets.js'
-`)
-cut("import {city}","import {hills}")
-sub(" station();stationRoof();park();streets();city();stationStreet();flush()"," buildTown(['station','square'])")
-sub(" shores();roadsAcross();bridge();river();flush()"," buildTown(['qujiang']);river()")
-sub(" neighbourhood();streetscape();rail();hills();flush()"," buildTown(['town','railway']);hills();flush()")
+start('page.html')
+sub('#joystick,#run{','#joystick,#run,#leap{')
+sub('</style>',`#leap{right:calc(var(--pad) + 26px);bottom:calc(var(--pad) + 137px);width:57px;height:57px;border-radius:50%;font-size:14px;font-weight:600}
+#leap:active{background:var(--sun);color:var(--ink)}
+#leap:disabled{opacity:.45}
+@media(max-height:530px) and (min-width:485px){#leap{right:calc(var(--pad) + 122px);bottom:38px}}
+@media(min-width:761px) and (max-width:880px){#keys span:nth-child(5),#keys span:nth-child(6){display:none}}
+</style>`)
+sub('<kbd>Shift</kbd>跑步</span>','<kbd>Shift</kbd>跑步</span><span><kbd>空格</kbd>跳跃</span>')
+sub('id="run" class="glass">跑步</button>', 'id="run" class="glass">跑步</button><button class="glass" id="leap" title="跳跃（空格）">跳跃</button>')
+sub('按住 <kbd>Shift</kbd> 跑步。','按住 <kbd>Shift</kbd> 跑步，按 <kbd>空格</kbd> 起跳。')
+sub('触屏可用左下摇杆移动，在画面上滑动环视。','触屏可用左下摇杆移动，滑动画面环视，点右下方的跳跃键起跳。落地后可再次起跳。高二楼两侧的楼梯可直接走上楼，沿外廊可以绕回另一侧。')
 done()
-start('school.js')
-sub('import {T,lift','import {T,seedModel,lift')
-cut("export function campusModel(",null,`export const campusParts={
- grounds(finish){
-  seedModel(7421);walkway(!!finish);lift();finish?.('校园道路、台阶和前场')
-  lift(.55);futureLake();flank();lift();finish?.('未来湖与沿湖步道')
- },
- academy(finish){
-  seedModel(7422)
-  lift();space(0,0,-gateAngle);gate();space();finish?.('广东北江中学校门')
-  halls(finish);lift()
- },
- living(finish){
-  seedModel(7423);residences(finish);lift()
- },
- sports(finish){
-  seedModel(7424)
-  lift(10.6);sport();lift();finish?.('体育馆与运动场')
- },
- gardens(finish){
-  seedModel(7425)
-  lift(land);landscape(!!finish);outerGardens();lift();finish?.('校园绿化')
- }
-}
-export async function campusModel(pause){
- for(let [key,title] of [['grounds','铺设校道与台阶'],['academy','搭建校门与教学楼'],['living','布置未来湖畔与宿舍'],['sports','绘制运动场'],['gardens','种植沿路林荫']]){
-  if(pause)await pause(title)
-  campusParts[key]();flush()
- }
- hills(true);flush()
-}
-`)
-done()
-start('districts.js');sub("newAtlas();campusModel();worlds.push(assemble(start))","newAtlas();await campusModel(async title=>{$('status').textContent=title+'…';await next()});worlds.push(assemble(start))")
+start('tools/build.mjs')
+sub("['田径场看台',31]", "['田径场看台',31],['高二楼广场侧梯',32],['高二楼临街侧梯',33],['高一楼连廊',28]")
 done()

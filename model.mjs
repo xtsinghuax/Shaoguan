@@ -10,18 +10,19 @@ const args=process.argv.slice(2)
 const common=['model.js','model.mjs','base.js','package-lock.json','sky.jpg','road.jpg','concrete.jpg','townModel.js']
 const city=['quarter.js','city.js','footprints.js','spatial.js','geo/layout.json','geo/context.json']
 const street=['park.js','streets.js','vehicles.js','geo/layout.json','spatial.js']
-const campus=['school.js','schoolData.js','terrain.js','schoolgeo/layout.json','schoolgeo/context.json','footprints.js']
+const campus=['studyDeck.js','school.js','schoolData.js','terrain.js','campusLevels.js','campusDetails.js','schoolgeo/layout.json','schoolgeo/context.json','footprints.js']
 const inputs={
  station:['station.js','lettering.js','stationDistrict.js'],
  square:[...city,...street,'stationDistrict.js'],
  qujiang:[...street,'qujiang.js','geo/haunch.json','geo/context.json'],
  town:[...city,...street,'urban.js','qujiang.js'],
  railway:['rail.js',...city],
- grounds:[...campus,...street,'campusGrounds.js','facadeParts.js','palms.js'],
- academy:[...campus,'architecture.js','gate.js','facadeParts.js'],
- living:[...campus,'residences.js','facadeParts.js',...city],
- sports:[...campus,'sport.js'],
- gardens:[...campus,'campusGrounds.js','park.js']
+ grounds:[...campus,...street,'campusRoads.js','campusGrounds.js','facadeParts.js','palms.js','avenue.js'],
+ academy:[...campus,'architecture.js','mediaFront.js','park.js','gate.js','facadeParts.js','campusEdge.js','campusGrounds.js'],
+ living:[...campus,'residences.js','facadeParts.js','shuyuan.js','dining.js','campusGrounds.js','park.js',...city],
+ sports:[...campus,'sport.js','exerciseZone.js','dining.js','campusGrounds.js','palms.js','park.js'],
+ eastgate:[...campus,'eastCampus.js','park.js'],
+ gardens:[...campus,'campusGrounds.js','campusEdge.js','facadeParts.js','park.js']
 }
 let wanted=args.filter(s=>!s.startsWith('--'))
 if(!wanted.length)wanted=Object.keys(inputs)

@@ -11,7 +11,7 @@ button,a{font:inherit;color:inherit}button{border:none;cursor:pointer;background
 #ui button,#ui a{pointer-events:auto}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .glass{background:var(--shade);border:1px solid #ffffff32;box-shadow:0 3px 17px #0e1c2d20;backdrop-filter:blur(16px);border-radius:14px}
-#place,nav,#keys,#miniWrap,#credit,#joystick,#run{position:absolute}
+#place,nav,#keys,#miniWrap,#credit,#joystick,#run,#leap{position:absolute}
 #place{top:var(--pad);left:var(--pad);display:flex;align-items:center;gap:13px;padding:13px 19px 13px 15px}
 #mark{width:35px;height:37px;color:var(--sun);stroke-width:1.55}
 #place b{font-size:19px;line-height:24px;letter-spacing:2px}
@@ -44,9 +44,9 @@ dialog a{color:#25655e}dialog kbd{background:#e0e6e3;color:#213738;margin-right:
 #boot{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(150deg,#273f48,#152830);z-index:10}
 #boot strong{font-size:26px;letter-spacing:5px}#status{font-size:14px;margin-top:17px;line-height:1.6;color:#d1dede;max-width:80vw}
 #boot[hidden]{display:none}
-#joystick,#run{pointer-events:auto;touch-action:none;display:none}
+#joystick,#run,#leap{pointer-events:auto;touch-action:none;display:none}
 @media (pointer:coarse),(max-width:760px){
- #keys{display:none}#joystick,#run{display:block}
+ #keys{display:none}#joystick,#run,#leap{display:block}
  #joystick{bottom:calc(var(--pad) + 9px);left:var(--pad);width:108px;height:108px;border-radius:50%;border:1px solid #fffb;background:#1c2d3e50}
  #knob{position:absolute;top:33px;left:33px;width:40px;height:40px;border-radius:50%;background:#fff9}
  #run{left:140px;bottom:36px;width:48px;height:48px;border-radius:50%;font-size:13px}
@@ -113,6 +113,11 @@ dialog a{color:#25655e}dialog kbd{background:#e0e6e3;color:#213738;margin-right:
  #jumps button{padding:4px;font-size:12px;gap:6px}
  #map #tabs button{font-size:12px;height:28px}
 }
+#leap{right:calc(var(--pad) + 26px);bottom:calc(var(--pad) + 137px);width:57px;height:57px;border-radius:50%;font-size:14px;font-weight:600}
+#leap:active{background:var(--sun);color:var(--ink)}
+#leap:disabled{opacity:.45}
+@media(max-height:530px) and (min-width:485px){#leap{right:calc(var(--pad) + 122px);bottom:38px}}
+@media(min-width:761px) and (max-width:880px){#keys span:nth-child(5),#keys span:nth-child(6){display:none}}
 </style></head>
 <body>
 <canvas tabindex="0" id="world" aria-label="韶关漫步，可行走的东站、曲江桥及北江中学三维场景"></canvas>
@@ -128,21 +133,21 @@ dialog a{color:#25655e}dialog kbd{background:#e0e6e3;color:#213738;margin-right:
   <button id="full" title="全屏 (F)" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
   <button id="info" title="操作与建模依据 (I)" aria-label="操作与建模依据"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.94.58c0 2.7-2.54 2.2-2.54 4.6M12 17v.05"/></svg></button>
  </nav>
- <div id="keys" class="glass"><span><kbd>W A S D</kbd>行走</span><span><kbd>Shift</kbd>跑步</span><span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>拖动环视</span><span><kbd>V</kbd>视角</span><span><kbd>G</kbd>鸟瞰</span><span><kbd>M</kbd>传送</span><span><kbd>R</kbd>脱困</span><span><kbd>H</kbd>隐藏</span></div>
+ <div id="keys" class="glass"><span><kbd>W A S D</kbd>行走</span><span><kbd>Shift</kbd>跑步</span><span><kbd>空格</kbd>跳跃</span><span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>拖动环视</span><span><kbd>V</kbd>视角</span><span><kbd>G</kbd>鸟瞰</span><span><kbd>M</kbd>传送</span><span><kbd>R</kbd>脱困</span><span><kbd>H</kbd>隐藏</span></div>
  <button id="miniWrap" title="打开地点导览" aria-label="打开地图"><canvas id="mini" width="360" height="360"></canvas></button>
  <div id="toast" hidden></div><div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
- <div id="joystick"><div id="knob"></div></div><button id="run" class="glass">跑步</button>
+ <div id="joystick"><div id="knob"></div></div><button id="run" class="glass">跑步</button><button class="glass" id="leap" title="跳跃（空格）">跳跃</button>
 </div>
 <dialog id="map"><header><h2>地图传送</h2><button id="reset">回到起点 · R</button><button class="close" aria-label="关闭">×</button></header>
 <div id="tabs"><button id="east">韶关东站</button><button id="banks">曲江桥两岸</button><button id="school">北江中学</button></div><canvas id="chart" width="1000" height="810" aria-label="点击图上地点传送"></canvas><div id="jumps"></div>
 <small>点击地图或下方地点传送。遇到建筑、水面或边界会就近落地。橙色箭头指向你面朝的方向。<br>© OpenStreetMap contributors · ODbL 1.0</small></dialog>
 <dialog id="help"><header><h2>漫步韶关</h2><button class="close" aria-label="关闭">×</button></header>
-<p><kbd>W A S D</kbd> 或方向键移动，按住 <kbd>Shift</kbd> 跑步。按住鼠标拖动环视，滚轮调节跟随距离，<kbd>Q</kbd> <kbd>E</kbd> 左右转向。触屏可用左下摇杆移动，在画面上滑动环视。</p>
+<p><kbd>W A S D</kbd> 或方向键移动，按住 <kbd>Shift</kbd> 跑步，按 <kbd>空格</kbd> 起跳。按住鼠标拖动环视，滚轮调节跟随距离，<kbd>Q</kbd> <kbd>E</kbd> 左右转向。触屏可用左下摇杆移动，滑动画面环视，点右下方的跳跃键起跳。落地后可再次起跳。高二楼两侧的楼梯可直接走上楼，沿外廊可以绕回另一侧。</p>
 <p><kbd>V</kbd> 第一或第三人称　<kbd>G</kbd> 鸟瞰或落地　<kbd>M</kbd> 地图传送<br><kbd>B</kbd> 切换东站 / 北中　<kbd>R</kbd> 回到当前区域起点<br>　<kbd>F</kbd> 全屏　<kbd>H</kbd> 隐藏或显示界面<br><kbd>I</kbd> 帮助　<kbd>Esc</kbd> 关闭窗口或恢复界面</p>
 <h3>韶关东站与曲江桥</h3>
 <p>从站前广场沿浈江大道北走向东桥头，沿桥两侧人行道过江，到解放路或折返进入滨江步道。桥下与桥上分层通行。用地图里的“站台鸟瞰”可以看清站房背后的铁路、站台与天桥。鸟瞰时可拖动旋转，滚轮拉近或拉远。</p>
 <h3>北江中学 · 惠民北路本部</h3>
-<p>沿林荫道走到未来湖，向右上台阶到志锐广场、实验楼和勤进楼。生活区、运动场和电教楼也可在地图中选择。校园依据<a href="https://jy.sg.gov.cn/zsks/zkdt/content/post_2702383.html" target="_blank" rel="noopener">市教育局示意图</a>、<a href="https://www.openstreetmap.org/way/1037585299" target="_blank" rel="noopener">地图</a>与<a href="https://www.720yun.com/t/61vkzmfbrd9?scene_id=83680397" target="_blank" rel="noopener">720 云实景全景</a>重建外观。与东站之间用地图切换，沿途城区尚未建模。</p>
+<p>沿林荫道走到未来湖，向右上台阶到智睿广场、实验楼和勤进楼。电教楼前有平地花坛，左右弧梯通到一楼。穿过花坛旁的短阶到篮球场，沿缓坡可到敬廉楼。体锻区在旧图书馆旁，勤进楼后是草坪。在长阶中央花带两边都能上行，到题字墙前向左右折返可达书院。在地图中选“东校门”，沿台阶上行可到圆形树池和小跑道。选择“综合楼俯瞰”或“小跑道俯瞰”可从上方环视，按 G 在广场或小跑道落地。校园依据<a href="https://jy.sg.gov.cn/zsks/zkdt/content/post_2702383.html" target="_blank" rel="noopener">市教育局示意图</a>、<a href="https://www.openstreetmap.org/way/1037585299" target="_blank" rel="noopener">地图</a>与<a href="https://www.720yun.com/t/61vkzmfbrd9?scene_id=83680397" target="_blank" rel="noopener">720 云实景全景</a>重建外观。外观另参考本地照片与视频。与东站之间用地图切换，沿途城区尚未建模。</p>
 <h3>精度与资料</h3>
 <p>平面以<a href="https://www.openstreetmap.org/way/300656010" target="_blank">开源地图站房轮廓</a>及周边道路为参考。中央门廊约 20.6 米宽。幕墙、雨棚、站名和台阶按<a href="https://www.sohu.com/a/570550166_393023" target="_blank">正面照片</a>、<a href="https://pc.nfapp.southcn.com/90/6377326.html" target="_blank">南方+报道</a>和<a href="https://static.nfnews.com/content/202410/01/c10135862.html?enterColumnId=4285" target="_blank">广场近景</a>推算。楼高、坡度和水位未实测，部分立面、店招、树木和静态车辆为示意。仅游览室外，站台和旋梯供观赏。未模拟<a href="https://www.sg.gov.cn/xw/xwzx/bdxw/content/post_2899300.html" target="_blank">2026 年广场改造</a>。</p>
 <small>地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · ODbL 1.0<br>渲染 Three.js · 天空和路面素材 <a href="https://polyhaven.com/" target="_blank">Poly Haven</a> CC0</small>

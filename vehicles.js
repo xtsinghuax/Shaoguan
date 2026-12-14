@@ -36,7 +36,7 @@ function getPaint(){
 
 function build(type,n){
   const mat=getPaint(),bus=type==='bus',taxi=type==='taxi';
-  const pos=[],col=[],uv=[],colors=new Map();
+  const pos=[],col=[],uv=[],farSkip=[],colors=new Map();
   const shade=(value,k)=>new T.Color(value).multiplyScalar(k).getHex();
   function vert(p,v,u=.764,t=.065){
     if(!colors.has(v))colors.set(v,new T.Color(v).toArray());
@@ -90,6 +90,7 @@ function build(type,n){
         face(a[k],a[j],b[j],b[k],0x10151b);
     }
     let edge=ringAt(1,-.62);
+    const rimStart=pos.length/3+N*6;
     for(const [rad,offset,v] of [[1,.008,0x171b21],[.89,.068,0x31363b],[.64,.068,rubber],[.59,.074,chrome],
                                 [.5,.041,0x758491],[.25,.082,null],[.19,.088,0xd4dce3]]){
       const next=ringAt(rad,offset);
@@ -100,6 +101,7 @@ function build(type,n){
       edge=next;
     }
     for(let j=1;j<N-1;j++)tri(edge[0],edge[j],edge[j+1],0x6a7885);
+    farSkip.push([rimStart,pos.length/3]);
     const disc=ringAt(1.085,-.01);
     for(let j=1;j<N-1;j++)tri(disc[0],disc[j],disc[j+1],0x11171d);
   }
@@ -240,6 +242,7 @@ function build(type,n){
   const g=new T.BufferGeometry();
   for(const [name,data,count] of [['position',pos,3],['color',col,3],['uv',uv,2]])
     g.setAttribute(name,new T.Float32BufferAttribute(data,count));
+  g.userData.farSkip=farSkip;
   g.computeVertexNormals();
   return new T.Mesh(g,mat);
 }

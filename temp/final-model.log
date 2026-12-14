@@ -1,0 +1,50 @@
+station 53540 [ 135.235, 19.87, 54.805 ] size 8751104
+_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (165)
+info: station.glb (8.75 MB) → station.glb (6.25 MB)
+square 387866 [ 563.358, 49.56, 251.193 ] size 49776424
+_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (893)
+info: square.glb (49.78 MB) → square.glb (17.58 MB)
+qujiang 409984 [ 1442.495, 31.808, 1948.92 ] size 37734480
+; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (1711)
+info: qujiang.glb (37.73 MB) → qujiang.glb (13.6 MB)
+town 426585 [ 1377.642, 97.782, 1390.74 ] size 44817908
+ORD_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (4198)
+info: town.glb (44.82 MB) → town.glb (19.34 MB)
+railway 39463 [ 1078.24, 12.42, 216.291 ] size 9032528
+_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (591)
+info: railway.glb (9.03 MB) → railway.glb (6.52 MB)
+grounds 1056109 [ 1640, 41.723, 1360 ] size 57378116
+ out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (1270)
+info: grounds.glb (57.38 MB) → grounds.glb (17.34 MB)
+academy 181491 [ 257.157, 32.937, 196.715 ] size 22848360
+; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (320)
+info: academy.glb (22.85 MB) → academy.glb (11.51 MB)
+living 260227 [ 788.5, 59.628, 611.27 ] size 26386500
+0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (1276)
+info: living.glb (26.39 MB) → living.glb (11.16 MB)
+sports 105997 [ 485.543, 25.212, 286.3 ] size 26757304
+_0; out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (410)
+info: sports.glb (26.76 MB) → sports.glb (21.17 MB)
+gardens 570268 [ 817, 41.464, 647 ] size 46424980
+ out of [0,1] range.
+warn: quantize: Skipping TEXCOORD_0; out of [0,1] range.
+info: prune: Removed types... Accessor (1837)
+info: gardens.glb (46.42 MB) → gardens.glb (15.77 MB)

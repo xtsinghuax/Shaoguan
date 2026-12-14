@@ -17,3 +17,15 @@
 
 - 第五阶段完成分区与工程导出。node model.mjs --raw 生成 10 个原始 GLB，经 glTF 校验均无错误及警告，Meshopt 压缩后重新解码，合计 3,171,368 个三角形，数量与原始模型一致。可用 node model.mjs academy --raw 只改教学区模型。已在 Blender 5.3.1 运行 blender.exe --background --factory-startup --python-exit-code 1 --python tools/blender.py 并重开检查，两个工程均无外部贴图缺失。模型生成物不进入 Git。
 - 下一步验证实际画布点击、两种设备控制和走路，产出对比图和性能数据。
+
+- 第六阶段根据用户补充的桌面 1/cam 8 张照片与 8 段视频重做北中。tools/references.ps1 在本地抽取稀疏画面，原片、人物和衍生贴图不进入发布包。campusLevels.js 统一实益楼、书院、宿舍、馆侧和敬廉楼周边分层高度，shuyuan.js、dining.js、exerciseZone.js、avenue.js 负责各自外观。architecture.js 改为六层办公楼及开放楼梯。书院四合院位置与体育馆旁宿舍对应关系系根据图形和行进方向拟合。
+- node checks/route.cjs 20 段双向测试 40/40，node checks/navigation.cjs 33 个点均可达。实益楼连廊中柱和馆侧台阶边缘碰撞已修正。下一步补边界、坡道与花木，实测地图点击和性能，再增量导出受影响的北中分区。
+
+- 第七阶段按八项现场反馈重做实益楼同向双跑楼梯、电教楼双曲阶及平层台球室外立面、勤进楼后草坪、旧图书馆边锻炼场、智睿广场缓坡、低球场、敬廉楼东移和湖边校道树列。地面、模型、地图与行走共用 campusLevels.js，原始测绘底图保持不变。
+- node checks/levels.cjs 主路实测约 1.47°，双侧弧梯 12 条采样路线通过。node checks/route.cjs 校园双向通行 58/58，36 个地图落点均可达。下一步按新补充的综合楼俯拍和球场照片校核东校门轴线与花坛横穿通道，再刷新模型包和验收数据。
+
+- 第八阶段参考新增 16 张照片、卫星图和 OSM 路网，eastCampus.js 增设东门、牌楼、临街双阶、分段长阶、停车棚和转折侧阶，sport.js 分开绿色三片场地、蓝场和小跑道，mediaFront.js 新设花径与双段直阶。实益楼天井、智睿广场花池已更新。新增东门、圆形树池、球场花径三个传送点，累计 39 点。
+- node build.mjs 后 node checks/route.cjs 80/80，node checks/feet.cjs 路线及 6948 个可行走网格点无超过 19.5 厘米的偏差。node checks/travel.cjs 桌面、移动模拟各通过 39 点及 9 处障碍纠偏。node checks/photoposes.cjs 输出 6 个模型参照视角。下一步完成植被、沿街视线与模型更新、交付测试。
+
+- 第九阶段对准电教楼穹顶，拉平高三楼红砖平台，分出敬廉楼缓坡和高三楼大坡。校医室墙与转角、蓝场折角台阶和高一楼相接的连廊已做第一轮调整。大田径场整体下调，八排看台顶与小场同高，大场低约 2.70 米，属推算。
+- node checks/datum.cjs 检查 3570 个红砖平台点、4224 个大场点、128 个看台顶点及三条通道。47 点实测导航，51 条路线正反通过，Chrome 桌面及触控模拟对站点和离线版均已跑通。Blender 新增 8 个校对相机，11 份 GLB 均通过校验。下一步依据新增反馈撤掉高一连廊的错误楼梯，开放高二楼两侧外梯及增加跳跃。

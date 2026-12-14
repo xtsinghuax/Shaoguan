@@ -1,0 +1,380 @@
+{
+  "version": "V2",
+  "mode": "mobile",
+  "frames": 180,
+  "results": [
+    {
+      "name": "站前广场",
+      "fps": 168.7,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 61.1,
+      "long": 1,
+      "calls": 217,
+      "triangles": 232917,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 54948248,
+      "materialMapBytes": 101449728,
+      "webglLost": false,
+      "textures": 44,
+      "valid": true
+    },
+    {
+      "name": "浈江东岸",
+      "fps": 180.1,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 290,
+      "triangles": 217926,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 54948248,
+      "materialMapBytes": 101449728,
+      "webglLost": false,
+      "textures": 46,
+      "valid": true
+    },
+    {
+      "name": "桥面",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 177,
+      "triangles": 134270,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 54948248,
+      "materialMapBytes": 101449728,
+      "webglLost": false,
+      "textures": 46,
+      "valid": true
+    },
+    {
+      "name": "西桥头",
+      "fps": 180,
+      "median": 5.5,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 478,
+      "triangles": 467574,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 54948248,
+      "materialMapBytes": 101449728,
+      "webglLost": false,
+      "textures": 46,
+      "valid": true
+    },
+    {
+      "name": "校门",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.9,
+      "long": 0,
+      "calls": 403,
+      "triangles": 1004422,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "未来湖",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 7,
+      "long": 0,
+      "calls": 283,
+      "triangles": 813369,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "实验楼",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 232,
+      "triangles": 757774,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "田径场",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 98,
+      "triangles": 245760,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "敬廉楼",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 6.3,
+      "long": 0,
+      "calls": 130,
+      "triangles": 352211,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "北江书院",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.9,
+      "long": 0,
+      "calls": 129,
+      "triangles": 390365,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "体育馆侧门",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 388,
+      "triangles": 992786,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "电教楼花坛",
+      "fps": 179,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 11.2,
+      "long": 0,
+      "calls": 313,
+      "triangles": 794425,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "体锻区",
+      "fps": 180,
+      "median": 5.5,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 172,
+      "triangles": 450183,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "后草坪",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.9,
+      "long": 0,
+      "calls": 186,
+      "triangles": 490973,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "东校门",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 141,
+      "triangles": 391520,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "球场花径",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.9,
+      "long": 0,
+      "calls": 269,
+      "triangles": 681212,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "看台顶",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 126,
+      "triangles": 306466,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "十字路口",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 325,
+      "triangles": 895583,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    },
+    {
+      "name": "校医室路口",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 6,
+      "long": 0,
+      "calls": 133,
+      "triangles": 330255,
+      "pixels": [
+        624,
+        1350
+      ],
+      "geometryBytes": 127124154,
+      "materialMapBytes": 172932139,
+      "webglLost": false,
+      "textures": 121,
+      "valid": true
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D19) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "size": [
+    390,
+    844
+  ],
+  "dpr": 2,
+  "browser": "HeadlessChrome/158.0.0.0",
+  "ready": 3213,
+  "firstBytes": 2020980,
+  "files": 10,
+  "campus": 1943,
+  "totalBytes": 2135809
+}

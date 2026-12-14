@@ -1,0 +1,133 @@
+{
+  "version": "V1",
+  "mode": "desktop",
+  "frames": 180,
+  "results": [
+    {
+      "name": "站前广场",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 150,
+      "triangles": 303104,
+      "pixels": [
+        1440,
+        900
+      ],
+      "geometryBytes": 52374006,
+      "materialMapBytes": 107741184,
+      "webglLost": false,
+      "textures": 38,
+      "valid": true
+    },
+    {
+      "name": "浈江东岸",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 43,
+      "triangles": 220667,
+      "pixels": [
+        1440,
+        900
+      ],
+      "geometryBytes": 52374006,
+      "materialMapBytes": 107741184,
+      "webglLost": false,
+      "textures": 40,
+      "valid": true
+    },
+    {
+      "name": "校门",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.9,
+      "long": 0,
+      "calls": 280,
+      "triangles": 1033094,
+      "pixels": [
+        1440,
+        900
+      ],
+      "geometryBytes": 125305248,
+      "materialMapBytes": 271921835,
+      "webglLost": false,
+      "textures": 55,
+      "valid": true
+    },
+    {
+      "name": "未来湖",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 5.8,
+      "long": 0,
+      "calls": 144,
+      "triangles": 677686,
+      "pixels": [
+        1440,
+        900
+      ],
+      "geometryBytes": 125305248,
+      "materialMapBytes": 271921835,
+      "webglLost": false,
+      "textures": 55,
+      "valid": true
+    },
+    {
+      "name": "实验楼",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 6.9,
+      "long": 0,
+      "calls": 130,
+      "triangles": 702208,
+      "pixels": [
+        1440,
+        900
+      ],
+      "geometryBytes": 125305248,
+      "materialMapBytes": 271921835,
+      "webglLost": false,
+      "textures": 55,
+      "valid": true
+    },
+    {
+      "name": "田径场",
+      "fps": 180,
+      "median": 5.6,
+      "p95": 5.7,
+      "max": 6,
+      "long": 0,
+      "calls": 49,
+      "triangles": 328933,
+      "pixels": [
+        1440,
+        900
+      ],
+      "geometryBytes": 125305248,
+      "materialMapBytes": 271921835,
+      "webglLost": false,
+      "textures": 55,
+      "valid": true
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D19) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "size": [
+    1440,
+    900
+  ],
+  "dpr": 1,
+  "browser": "HeadlessChrome/158.0.0.0",
+  "ready": 2539,
+  "firstBytes": 2213212,
+  "files": 1,
+  "campus": 1329,
+  "totalBytes": 2213212
+}

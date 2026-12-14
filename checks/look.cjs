@@ -10,7 +10,7 @@ execute(async({page,shot,pause,ms,state,assert})=>{
   await pause(3)
   console.log('Campus',Date.now()-t)
  }
- let count=campus?12:12
+ let count=campus?18:15
  let images=[]
  for(let i=0;i<count;i++){
   await page.evaluate(i=>demo.home(i),i)

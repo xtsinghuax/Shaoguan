@@ -1,6 +1,9 @@
 import {T,PI,space,lift,box,plane,slab,sign,block,cyl,rod,put,near,poly,glass,darkglass,cement,plates,plain,white,choose,rand} from './base.js'
 import {primary,dorms,dwellings,buildings,outline} from './schoolData.js'
 import {land} from './terrain.js'
+import {shuyuan} from './shuyuan.js'
+import {diningFront} from './dining.js'
+import {exercise as E,canteen,diningLevel,clinicLevel} from './campusLevels.js'
 import {facade,estimate,variants} from './quarter.js'
 import {rect,metrics} from './footprints.js'
 import {letters,windowWall} from './facadeParts.js'
@@ -9,6 +12,10 @@ const ivory=0xf7f1e7,ochre=0xddbb99,gray=0xb1b6b5,red=0x9d4d3d,green=0x407272,st
 function home(q){
  let {p,x,z,id}=q
  const base=land(x,z),F=3.27,levels=7,H=levels*F
+ if(id===1471851270){
+  facade(p,6,0xdec593,0,{base:2.79,height:F*6,low:-2.1,contact:true,detail:true,terrace:0xc39b72})
+  return
+ }
  // Recesses, lightly framed closed balconies, red-brown slab edges and a blue-green elevator addition.
  facade(p,levels,0xf6eada,4,{base,height:H,low:base-5.52,contact:true,detail:true,terrace:red,roof:0xafa595,panel:({a,w,base})=>{
   if(w>30){
@@ -58,7 +65,55 @@ function home(q){
   block(0,1.84,3.27,3.98,base+h)
  }})
 }
+function dormTower(){
+ // The seven-storey gallery overlooks the lane near the short end of the gym.
+ const F=3.27,h=7*F,c=-24.36
+ lift(10.62);space(E.x,E.z,E.a)
+ box(.82,h*.5-1.82,-51.98,68.08,h+3.78,10.07,ivory,plates)
+ for(let j=0;j<7;j++){
+  let y=j*F
+  box(.79,y+.07,-45.42,68.15,.218,3.24,ivory)
+  box(.79,y+F-.267,-43.97,68.15,.62,.229,0xc28e7d,plates)
+  if(j){
+   box(.79,y+.654,-43.941,68.13,.987,.182,0xf4ece3,plates)
+   box(.79,y+1.23,-43.904,68.13,.088,.24,0x9eaaa1)
+  }
+  for(let k=0;k<16;k++){
+   const u=-31.23+k*4.24
+   box(u-.9,y+1.5,-46.78,1.45,2.83,.23,0x334449)
+   box(u+1,y+1.86,-46.77,1.51,1.54,.238,0x3b545a)
+   box(u+1,y+1.84,-46.62,.059,1.51,.088,0x9da8aa)
+   box(u-.16,y+2.04,-57.1,3.07,1.98,.14,0x47636b)
+   box(u,y+1.98,-57.18,.095,2.01,.073,white)
+   if(j%2===1&&k%3!==2)box(u-1,y+.781,-57.47,1.24,.58,.64,0xe4e3db)
+  }
+  box(.82,y+.39,-57.042,68.03,.26,.31,0xad735c)
+ }
+ for(let j=0;j<=16;j++)box(-33.21+j*4.24,h*.5,-44.62,.282,h,1.72,ivory,plates)
+ box(.76,h+.14,-50.36,68.71,.42,14.35,ivory)
+ box(.74,h+.669,-43.82,68.52,.948,.152,ivory)
+ box(c,h*.5+1.01,-43.66,10.99,h+2.02,1.33,0x273031)
+ for(let i=1;i<=7;i++){
+  box(c,i*F+.056,-42.946,11.31,.837,.65,ivory,plates)
+  for(let s of [-1,1]){
+   let u=c+s*3.27
+   box(u,i*F+1.179,-42.899,3.992,.071,.105,0x343940)
+   for(let k=-7;k<=7;k++)box(u+k*.269,i*F+.836,-42.863,.037,.693,.036,0x353a3e)
+  }
+ }
+ box(c,14.411,-42.733,2.39,22.49,.576,ivory,plates)
+ letters(c,16.83,-42.397,1.65,6.78,'英毅苑','#e5c672')
+ for(let s of [-1,1])box(c+5.51*s,12.79,-43.079,.54,25.69,1.238,0xc58a73,plates)
+ box(c,25.57,-43.63,12.01,.43,3.39,0xba8a74)
+ for(let i=-5;i<=5;i++)box(c+i,25.46,-41.31,.361,.292,1.52,ivory)
+ for(let i=-20;i<=20;i++)box(c+i*.216,1.52,-42.88,.067,3.11,.117,metalGray)
+ block(.89,-45.67,68.23,3.87,24)
+ block(c,-42.81,11.87,1.1,25.6)
+ space();lift()
+}
+const metalGray=0x8a9294
 function dorm(q){
+ if(q.id===1471851257){dormTower();return}
  let {p,x,z,id}=q,levels=[1471533656,1471851258,1471851257].includes(id)?7:6,base=land(x,z)
  let f=3.41
  facade(p,levels,0xf1e3cd,0,{base,low:base-4.31,height:levels*f,contact:true,detail:true,terrace:0xc69172,
@@ -104,23 +159,13 @@ function dorm(q){
 function hall(q){
  let {id,p,x,z}=q
  const dining=id===1287310653,levels=dining?3:id===1287310651?4:5
- const base=dining?9.85:10.6
+ const base=dining?diningLevel:id===1287310651?clinicLevel:11.82
+ if(dining)p=p.slice(0,7).concat([canteen.at(-24,-8.87),canteen.at(26,-8.87)])
  facade(p,levels,dining?0xeae0d3:0xe3decf,dining?2:0,{base,height:levels*3.81,low:base-3.3,detail:true,contact:true,mullion:dining?0xeee1c8:null,terrace:0xb97555})
- if(dining){
-  space(66.57,-263.53,.247)
-  box(0,base+4.11,1.07,18.91,.44,6.51,ivory)
-  for(let u of [-7.71,-3.71,3.71,7.71]){
-   cyl(u,base+1.88,3.15,.28,4.32,ivory)
-   block(u,3.15,.55,.55,base+4.3)
-  }
-  box(0,base+5,3.99,11.5,1.67,.49,0x793829)
-  letters(0,base+5.01,4.25,9.21,1.32,'敬 廉 楼')
-  for(let i=0;i<3;i++)box(0,base+.22-i*.17,3.64+i*.36,16.71,.21,1.01,0xc2b5aa)
-  space()
- }
+ if(dining)diningFront()
  if(id===1287310651){
   space(159.33,-203.42,-.49)
-  sign(0,14.32,2.49,6,1.14,'校 医 院','#f0eeeb','#b83533')
+  sign(0,clinicLevel+3.72,2.49,6,1.14,'校 医 室','#f0eeeb','#b83533')
   space()
  }
 }
@@ -150,24 +195,22 @@ export function residences(finish){
   if(dwellings.includes(q.id))home(q)
   if([1287310651,1471533654,1287310653].includes(q.id))hall(q)
  }
- finish?.('湖畔住宅、校医院与敬廉楼')
+ finish?.('湖畔住宅、校医室与敬廉楼')
  for(let q of buildings.all)if(dorms.includes(q.id))dorm(q)
  finish?.('生活区宿舍外立面')
  leftRow()
  const hill=[1471822547,1471822548,1471822549,1471822550]
  for(let q of buildings.all){
-  if(primary.includes(q.id)||q.t.building==='grandstand')continue
+  if(primary.includes(q.id)||q.t.building==='grandstand'||hill.includes(q.id))continue
   let {levels,color,type}=estimate(q),{p,id,x,z}=q
   let base=land(x,z)
+  if(id>=1510997301&&id<=1510997303)continue
+  if([1471822560,1471822563,1471822564].includes(id)){levels=id===1471822560?19:16;color=0xd0bfab}
   if(q.id===1501274979||q.id===1501274978)levels=2
   const contact=x>-47&&x<515&&z>-363&&z<41
-  if(hill.includes(id)){levels=3;type=0;color=0xf8f6ec}
-  facade(p,levels,color,type,{base,low:base-6.7,contact,detail:contact&&z>-350,terrace:hill.includes(id)?0x808577:null,cast:contact||z<81})
-  if(hill.includes(id)){
-   let w=q.r-q.l,d=q.b-q.tMin
-   const g=new T.ConeGeometry(1,1,4).rotateY(PI/4)
-   put(g,x,base+levels*3.27+1.39,z,w*.73,2.72,d*.73,0x434d57,plain,.063)
-  }
+  facade(p,levels,color,type,{base,low:base-6.7,contact,detail:contact&&z>-350,cast:contact||z<81})
  }
- finish?.('坡顶校舍与惠民北路街区')
+ finish?.('惠民北路及校园边界')
+ shuyuan()
+ finish?.('北江书院、分岔长阶与石栏')
 }

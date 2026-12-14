@@ -1,0 +1,53 @@
+Ready 2957 [
+  [ '/demo/', 15942 ],
+  [ '/demo/config.js', 210 ],
+  [ '/demo/play.js', 76063 ],
+  [ '/demo/modules/chunk-46KENVLK.js', 1036517 ],
+  [ '/demo/assets/sky-BKSF3VEB.jpg', 226481 ],
+  [ '/demo/assets/road-DLSMY3E2.jpg', 496147 ],
+  [ '/demo/assets/concrete-ZTKA6M2D.jpg', 156694 ]
+]
+Switched [
+  [ '/demo/', 15942 ],
+  [ '/demo/config.js', 210 ],
+  [ '/demo/play.js', 76063 ],
+  [ '/demo/modules/chunk-46KENVLK.js', 1036517 ],
+  [ '/demo/assets/sky-BKSF3VEB.jpg', 226481 ],
+  [ '/demo/assets/road-DLSMY3E2.jpg', 496147 ],
+  [ '/demo/assets/concrete-ZTKA6M2D.jpg', 156694 ],
+  [ '/demo/modules/school-B277PIBG.js', 76279 ]
+]
+rail {
+  school: false,
+  aerial: true,
+  px: 76.12,
+  pz: -25.84,
+  rot: 3.411,
+  pitch: -0.79,
+  first: false,
+  time: 0.8131999999999997,
+  fps: NaN,
+  progress: 0,
+  render: { frame: 108, calls: 718, triangles: 658987, points: 0, lines: 0 },
+  topDeck: true,
+  valid: true,
+  height: 0.018,
+  cam: [ 107.4050477602162, 120.25501450498633, -139.14228143126286 ]
+}
+jump 135 {
+  school: false,
+  aerial: false,
+  px: -147.48581392216127,
+  pz: 410.8127191888625,
+  rot: 3.411,
+  pitch: 0.035,
+  first: false,
+  time: 0.9973999999999994,
+  fps: NaN,
+  progress: 0,
+  render: { frame: 127, calls: 259, triangles: 184502, points: 0, lines: 0 },
+  topDeck: true,
+  valid: true,
+  height: -4.787,
+  cam: [ -146.14170487379312, -2.7575690147719625, 405.9448787163229 ]
+}

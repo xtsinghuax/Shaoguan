@@ -11,7 +11,18 @@ const modes=[
  ['校门',[-5.73,15.53,.356,.113]],
  ['未来湖',[47.47,-75.86,.138,.047]],
  ['实验楼',[150.81,-97.42,2.342,.316]],
- ['田径场',[396,-176,.39,.025]]
+ ['田径场',[396,-176,.39,.025]],
+ ['敬廉楼',[93.92,-234.01,-.712,.133],true],
+ ['北江书院',[303.83,-236.81,-.036,.221],true],
+ ['体育馆侧门',[203.29,-269.51,-2.349,.083],true],
+ ['电教楼花坛',[124.16,-132.34,1.093,.153],true],
+ ['体锻区',[249.1,-169.67,-.233,.033],true],
+ ['后草坪',[248.54,-103.25,1.571,.063],true],
+ ['东校门',[311.05,-68.18,3.158,-.092],true],
+ ['球场花径',[128.01,-137.18,.136,.045],true],
+ ['看台顶',[358.716,-140.394,.43,-.119],true],
+ ['十字路口',[124.557,-103.166,1.096,.073],true],
+ ['校医室路口',[126.78,-243.99,-.545,.053],true]
 ]
 async function measure(old,mobile){
  let results=[]
@@ -62,7 +73,7 @@ async function measure(old,mobile){
       if(o.material?.map)props.add(o.material.map)
      }
     })
-    return {fps:+(1000*n/sum).toFixed(1),median:+sorted[n>>1].toFixed(2),p95:+sorted[Math.ceil(n*.95)-1].toFixed(2),max:+sorted.at(-1).toFixed(2),long:arr.filter(t=>t>50).length,calls:Math.round(counts.reduce((a,r)=>a+r.calls,0)/n),triangles:Math.round(counts.reduce((a,r)=>a+r.triangles,0)/n),pixels:[gl.drawingBufferWidth,gl.drawingBufferHeight],geometryBytes,webglLost:gl.isContextLost(),textures:demo.renderer.info.memory.textures,valid:demo.get().valid}
+    return {fps:+(1000*n/sum).toFixed(1),median:+sorted[n>>1].toFixed(2),p95:+sorted[Math.ceil(n*.95)-1].toFixed(2),max:+sorted.at(-1).toFixed(2),long:arr.filter(t=>t>50).length,calls:Math.round(counts.reduce((a,r)=>a+r.calls,0)/n),triangles:Math.round(counts.reduce((a,r)=>a+r.triangles,0)/n),pixels:[gl.drawingBufferWidth,gl.drawingBufferHeight],geometryBytes,materialMapBytes:Math.round([...props].reduce((n,v)=>n+(v.image?.width||0)*(v.image?.height||0)*4*(v.generateMipmaps===false?1:4/3),0)),webglLost:gl.isContextLost(),textures:demo.renderer.info.memory.textures,valid:demo.get().valid}
    },frames)
    results.push({name,...data})
    console.log(name,data.fps,data.p95,data.long,data.calls,data.triangles,data.pixels.join('x'))

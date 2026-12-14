@@ -210,9 +210,28 @@ function embankment(edge,sgn){
  }
  lift();layer()
 }
+function upperBanks(){
+ // Low-detail continuation outside the walking boundary. Stay on the measured river outline.
+ lift()
+ for(let side of [-1,1])for(let dir of [-1,1]){
+  const edge=side<0?east:west
+  for(let j=0;j<47;j++){
+   let x=dir*(343+8*j),X=x+8.08*dir
+   let z=edge(x),Z=edge(X),a=Math.atan2(z-Z,X-x),w=Math.hypot(X-x,Z-z)
+   let u=(x+X)*.5,v=(z+Z)*.5,h=bankLevel(u,v+side*.8)
+   if(j>=10){
+    box(u,h-5.67,v+.63*side,w+.9,11.27,1.65,0x8e968b,cement,a,false)
+    box(u,h-.047,v+side*3.2,w+1.46,.33,6.8,0xa6ac94,plain,a,false)
+   }
+   let p=v+(4.7+2.6*rand())*side,b=bankLevel(u,p),r=2.55+1.81*rand()
+   box(u,b+2.3,p,.57,4.93,.57,0x5a5043,plain,0,false)
+   sphere(u,b+4.51,p,r,choose([0x547145,0x72894d,0x698554]),plain,r*1.1,r,6)
+  }
+ }
+}
 export function shores(){
  groundBand(east,-1,-.044);groundBand(west,1,-.093)
- embankment(east,-1);embankment(west,1)
+ embankment(east,-1);embankment(west,1);upperBanks()
 }
 export function roadsAcross(){
  layer(2);lift(bankLevel)

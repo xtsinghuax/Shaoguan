@@ -1,6 +1,6 @@
 {
   "station": {
-    "revision": "b8f99836b50308951e86a4fd883609333fd518c2e2567380b4c7dc1526f1c5ed",
+    "revision": "ed66ca09426294bbbf65de183e9296b113a191cf6311ff235744168eb289c078",
     "size": [
       135.235,
       19.87,
@@ -26,7 +26,7 @@
     "sha256": "39f2057ac86ea52daf6aa7fa10e7c601e9599ac90ee4f589a833600ece4f53a9"
   },
   "square": {
-    "revision": "08e003c4aceb76128041836d6f07e64a21fe9436a1e10e023c7c466128929293",
+    "revision": "d1e73cb73f13a511f7d26099483d51f9ffd36bf5f8328c4abd90af9ec87e572d",
     "size": [
       563.358,
       49.56,
@@ -40,57 +40,57 @@
       "广场两侧楼宇与商铺",
       "站南路、北通道与候车设施"
     ],
-    "rawBytes": 49776424,
-    "bytes": 17579080,
+    "rawBytes": 49776376,
+    "bytes": 17578512,
     "compressedTriangles": 387866,
     "errors": 0,
     "warnings": 0,
-    "sha256": "49033fbf353939fcfa3a3589e1eb3692fa2b3a5e9e507e734ac52370bba49da6"
+    "sha256": "f29ff8fca4402fc0bc7b3addd52a480f72f2443cf139b57df86c7ca0507adfd7"
   },
   "qujiang": {
-    "revision": "ef5d177646d052eef737acc5744859f22dc6942ff0c738e491ded6536dc9e854",
+    "revision": "3098f30afeecf2b628021896365a7bc2b3b5bdfea2c95c127b24a0783b3fc9ea",
     "size": [
-      1410,
+      1442.495,
       31.808,
       1948.92
     ],
-    "meshes": 483,
-    "triangles": 397498,
+    "meshes": 529,
+    "triangles": 409984,
     "groups": [
       "曲江桥与东端旋梯",
       "沿江驳岸、护栏与步道",
       "解放路及沿江道路",
       "浈江水面静态替代"
     ],
-    "rawBytes": 36933244,
-    "bytes": 13358824,
-    "compressedTriangles": 397498,
+    "rawBytes": 37734476,
+    "bytes": 13598052,
+    "compressedTriangles": 409984,
     "errors": 0,
     "warnings": 0,
-    "sha256": "afd9464a1fcc6de3bdbd5c15d4620e5979485d07d237012d4ba025b2483dcf32"
+    "sha256": "49e36481bd1700a7d25a49059b16f28885d7a7a1608bd000bf16441c5eff3537"
   },
   "town": {
-    "revision": "82a557c061b9a824054ab72f1e524602ca031d8395770c392d82f24e39b1af38",
+    "revision": "3cd20c59da292cc7120451a63b6eac868ff389ef74bd2cc4ea862f29c4eef437",
     "size": [
-      1278.8,
-      97.07,
+      1377.642,
+      97.782,
       1390.74
     ],
-    "meshes": 1316,
-    "triangles": 425521,
+    "meshes": 1354,
+    "triangles": 426585,
     "groups": [
       "两岸街区、广场与塔楼",
       "客运东站、外围街道和公园"
     ],
-    "rawBytes": 44677296,
-    "bytes": 19271032,
-    "compressedTriangles": 425521,
+    "rawBytes": 44817844,
+    "bytes": 19343388,
+    "compressedTriangles": 426585,
     "errors": 0,
     "warnings": 0,
-    "sha256": "25172f7d8d474edaaea0e397f4dd951932100c29a9ee053b56b11291049bfe1a"
+    "sha256": "f9aea0c3ce3209bda08127b1e0b984151570bf2c007c0fd0e0d41f36e3798e29"
   },
   "railway": {
-    "revision": "7be38e25c4d8412483c971c6cb38f38fa1b072c4972665ad052fdb0d5e6c4edd",
+    "revision": "a522eb4d8a6c804f13e56a1253a976cf60e2b35fb02ca7d0dea7de706ec3c02b",
     "size": [
       1078.24,
       12.42,
@@ -109,34 +109,35 @@
     "sha256": "55647116aba68608a5c160d16b2eed765d5abc707204756e084f68684e6955cc"
   },
   "grounds": {
-    "revision": "d6074b438d2b912bed8f3b6c451796a19a287c057109cecaf1f5b72472f2cc89",
+    "revision": "bfc6c61524141aad15f2c0228d645c67d27714da471c339d0751448231fa02a5",
     "size": [
       1640,
-      42.638,
+      41.445,
       1360
     ],
-    "meshes": 403,
-    "triangles": 1073557,
+    "meshes": 482,
+    "triangles": 1167769,
     "groups": [
       "校园道路、台阶和前场",
+      "高三楼坡道、球场包角阶与医务室路口",
       "未来湖与沿湖步道"
     ],
-    "rawBytes": 59831252,
-    "bytes": 17576608,
-    "compressedTriangles": 1073557,
+    "rawBytes": 63220348,
+    "bytes": 18757432,
+    "compressedTriangles": 1167769,
     "errors": 0,
     "warnings": 0,
-    "sha256": "8578566ddef8005b3c31c27f4c770cdc5cbe03e6919ce67c784067e61041a1b0"
+    "sha256": "9d9eea8c3d5a3c6fe584f3e09634c12c3c185a0eaba1ba0f0eaf06c7e4f107fe"
   },
   "academy": {
-    "revision": "34f93ba8a5deb4d58ff2bfb18c09ffbc317cd2633fedf66d9172371db1856a15",
+    "revision": "4615739174e514992b1960dfff8a3103ac115ad490de2a6b805d0d9bd7e64b8d",
     "size": [
       257.157,
-      33.417,
-      196.715
+      31.78,
+      217.059
     ],
-    "meshes": 81,
-    "triangles": 164425,
+    "meshes": 165,
+    "triangles": 259927,
     "groups": [
       "广东北江中学校门",
       "办公楼与校徽塔",
@@ -145,72 +146,95 @@
       "弧廊实验楼",
       "电教楼与观测穹顶",
       "综合楼与天窗",
-      "勤进楼与入口平台"
+      "勤进楼与入口平台",
+      "全德楼窗栅与橱窗"
     ],
-    "rawBytes": 21156140,
-    "bytes": 10948888,
-    "compressedTriangles": 164425,
+    "rawBytes": 29550884,
+    "bytes": 13562740,
+    "compressedTriangles": 259927,
     "errors": 0,
     "warnings": 0,
-    "sha256": "c68067d1deec731d75509ffd4b8a771c069c4cc585797f7537947466c1e425b9"
+    "sha256": "2f93cf95621d4dc33e9a62763825fff2aeb2246805cfc1b1c6c5540d4ab4ca14"
   },
   "living": {
-    "revision": "9c01c8be4b4fb949e73048f0b09b9bb337f5154bfd50c89b21611e7912c0edef",
+    "revision": "f7a1604fc0e41b01095d1bf918bac48c53bbb3418164be23078c40260cfc95ae",
     "size": [
       788.5,
-      51.925,
+      81.35,
       611.27
     ],
-    "meshes": 351,
-    "triangles": 84523,
+    "meshes": 413,
+    "triangles": 252505,
     "groups": [
-      "湖畔住宅、校医院与敬廉楼",
+      "湖畔住宅、校医室与敬廉楼",
       "生活区宿舍外立面",
-      "坡顶校舍与惠民北路街区"
+      "惠民北路及校园边界",
+      "北江书院、分岔长阶与石栏"
     ],
-    "rawBytes": 11212988,
-    "bytes": 6019408,
-    "compressedTriangles": 84523,
+    "rawBytes": 25441044,
+    "bytes": 11020212,
+    "compressedTriangles": 252505,
     "errors": 0,
     "warnings": 0,
-    "sha256": "e47fa7b267da5ffb0224944b943ba30e184682653a23fbd1a98b7193bf3f8c07"
+    "sha256": "b148d3747d363213d1ebbe7535c34fa7e22b6e29c33ecdd8d27a89cb4b4d6d16"
   },
   "sports": {
-    "revision": "879a90dd22528500ea0561921b8e63852dd4ab79fa982fb2975842d0e417ad9d",
+    "revision": "d622407d1d6cef1d3b83cd84f3b7cac1cdae5f21a44ce7504ee698e59da72843",
     "size": [
-      458.076,
-      15.06,
+      485.543,
+      27.186,
       286.3
     ],
-    "meshes": 56,
-    "triangles": 15963,
+    "meshes": 142,
+    "triangles": 135983,
     "groups": [
       "体育馆与运动场"
     ],
-    "rawBytes": 14984028,
-    "bytes": 14100776,
-    "compressedTriangles": 15963,
+    "rawBytes": 28551328,
+    "bytes": 21650812,
+    "compressedTriangles": 135983,
     "errors": 0,
     "warnings": 0,
-    "sha256": "dc5186a0dfd0d6d2cf4d65f0e12b261d606345c273c659f5d9269a9384e53e71"
+    "sha256": "ab4a6db2a1ebe2bafde5e55f8dbe8992ba3542bf7b1040709317b79e9819c825"
   },
   "gardens": {
-    "revision": "846086949802f514ec7725c8c7701ad2b4eea2046627dfbb3a3b22545581eee2",
+    "revision": "82c12018ccf100af5697249070b39bab20893159d0780c02e372a0bbf9e06ff7",
     "size": [
       817,
-      42.866,
+      53.196,
       647
     ],
-    "meshes": 406,
-    "triangles": 529012,
+    "meshes": 547,
+    "triangles": 481054,
     "groups": [
-      "校园绿化"
+      "校园绿化",
+      "坡地花木、山道与校界栏杆"
     ],
-    "rawBytes": 38741844,
-    "bytes": 11425928,
-    "compressedTriangles": 529012,
+    "rawBytes": 39677292,
+    "bytes": 14385912,
+    "compressedTriangles": 481054,
     "errors": 0,
     "warnings": 0,
-    "sha256": "f6aaabd67d811e9d29c2c5b874f4d32afa888f127dad0d8e2876a639dbd06f5b"
+    "sha256": "59b32e51cd6a8c997fa9f90f69985a9a94e77bd391f3afa9ac0adc5728f86e73"
+  },
+  "eastgate": {
+    "revision": "b2b7e168ad0c63e6a25c015841f309a1d7fd5058dffbb0d0ba104ebb3755c95d",
+    "size": [
+      178.508,
+      37.372,
+      219.201
+    ],
+    "meshes": 139,
+    "triangles": 217358,
+    "groups": [
+      "三间门楼、东广场与树池长阶",
+      "综合楼旁停车场、侧阶和惠民北路店面"
+    ],
+    "rawBytes": 23819304,
+    "bytes": 10983140,
+    "compressedTriangles": 217358,
+    "errors": 0,
+    "warnings": 0,
+    "sha256": "061675b3290087f77a3a0a2837dd1a6c54a8237d4158dad674f8021dabd1a678"
   }
 }

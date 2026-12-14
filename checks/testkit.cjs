@@ -2,7 +2,7 @@ const {chromium}=require('playwright-core'),{pathToFileURL}=require('node:url'),
 fs.mkdirSync('temp',{recursive:true})
 const local=path.resolve(process.env.SG_OFFLINE||'offline/韶关漫步 V2.html')
 const webRoot=path.resolve(process.env.SG_WEB_ROOT||'dist')
-function test(main,{mobile=false,file=local,web=false,visible=false,width=1280,height=800,profile=false}={}){
+function test(main,{mobile=false,file=local,web=false,visible=false,width=1280,height=800,profile=false,campus=false}={}){
  return (async()=>{
   const b=await chromium.launch({channel:'chrome',headless:!visible,args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']})
   let server
@@ -23,7 +23,7 @@ function test(main,{mobile=false,file=local,web=false,visible=false,width=1280,h
    page.on('pageerror',e=>{errors.push(e.stack);console.error(e.stack)})
    page.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.log('Console',m.text().slice(0,240))}})
    page.on('request',req=>{if(/^https?:/.test(req.url())&&!req.url().startsWith('http://127.0.0.1:'))files.push(req.url())})
-   await page.goto((web?'http://127.0.0.1:'+server.address().port+'/demo/':pathToFileURL(path.resolve(file)).href)+'#test')
+   await page.goto((web?'http://127.0.0.1:'+server.address().port+'/demo/':pathToFileURL(path.resolve(file)).href)+(campus?'?site=school':'')+'#test')
    await page.waitForFunction(()=>window.demo||document.querySelector('#status')?.innerText?.includes('无法启动'),null,{timeout:120000})
    if(!await page.evaluate(()=>!!window.demo))throw Error(await page.locator('#status').innerText())
    const ms=Date.now()-start

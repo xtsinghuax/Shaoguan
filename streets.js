@@ -154,14 +154,15 @@ export function river(){
  uv+=vec2(noise(q*.7-tm*.33)-.5,n-.5)*vec2(.017,.029)*(.36+.64*fade);
  vec3 refl=texture2D(tDiffuse,clamp(uv,.002,.998)).rgb;
  vec3 c=mix(vec3(.046,.148,.121),refl*vec3(.77,.99,.87),.10+pow(1.-h,5.)*.60);
- c+=vec3(.6,.67,.61)*pow(max(0.,n-.49),1.4)*fade+.035*(n-.52);gl_FragColor=vec4(c,1.);
+ c+=vec3(.6,.67,.61)*pow(max(0.,n-.49),1.4)*fade+.035*(n-.52);float farBank=smoothstep(190.,755.,length(p-cameraPosition));
+ c=mix(c,vec3(.578,.731,.776),farBank*.89);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
  }`}
  water=new Reflector(new T.PlaneGeometry(1950,1090),{shader,textureWidth:matchMedia('(pointer:coarse)').matches?384:768,textureHeight:matchMedia('(pointer:coarse)').matches?224:432,multisample:0,clipBias:.0002})
  water.material.uniforms.tm=wave
  // The water still animates at display rate. Its reflected city needs fewer redraws at rest.
  const reflect=water.onBeforeRender,lastView=new T.Matrix4()
- const interval=matchMedia('(pointer:coarse)').matches?1/27:1/55
+ const interval=matchMedia('(pointer:coarse)').matches?1/24:1/34
  let refreshed=-Infinity
  water.onBeforeRender=function(renderer,scene,camera,...other){
   const now=performance.now()/1000,elapsed=now-refreshed

@@ -320,8 +320,8 @@ export function createPerson(variant=0) {
   body.bind(new T.Skeleton(bones));
   body.boundingSphere=new T.Sphere(new T.Vector3(0,.90,0),1.15);
   body.scale.setScalar(palettes[v][5]);
-  root.userData.pose = (phase=0,amount=0,running=false,time=0) => {
-    const motion=saturate(amount), run=!!running, cycle=phase/TAU;
+  root.userData.pose = (phase=0,amount=0,running=false,time=0,air=0) => {
+    const motion=saturate(amount)*(1-air*.86), run=!!running, cycle=phase/TAU;
     const beat=cos(phase-.085), breath=sin(time*2.2+v), idle=sin(time*.96+v);
     const swing=beat*motion;
     const yaw=(run?.22:.136)*swing;
@@ -331,12 +331,18 @@ export function createPerson(variant=0) {
     for(const f of limbs){
       const u=cycle+(f.s<0?.5:0);
       step(f,u-Math.floor(u),run,motion,f.s);
+      if(air){
+        // Flex the knees and counterbalance the leading leg with the opposite arm.
+        f.y=mix(f.y,f.s===1?.255:.161,air)
+        f.z=mix(f.z,f.s===1?-.22:.195,air)
+        f.pitch=mix(f.pitch,f.s===1?-.14:-.475,air)
+      }
       f.dz=-f.s*.093*sin(yaw)-f.z;
       level=min(level,f.y+sqrt(max(0,(femur+tibia-.001)**2-f.dz**2)));
     }
     pelvis.position.set(sway,level,0);
     pelvis.rotation.y=yaw;
-    const lean=-.018-(run?.185:.039)*motion+breath*.005;
+    const lean=-.018-(run?.185:.039)*motion+breath*.005-air*.064;
     spine.rotation.set(lean,-yaw-(run?.155:.108)*swing,-sway*.64,'YXZ');
     head.rotation.set(-lean*.79-.018+.015*sin(time*.78+v),.087*swing+.102*idle*(1-motion),sway*.42);
     for(const f of limbs){
@@ -351,6 +357,11 @@ export function createPerson(variant=0) {
       shoulder.rotation.set(-.114-(run?.39:.033)*motion-s*swing*(run?.69:.423)-lean,
         s*(run?.292:.035)*motion,s*(.109+.027*motion)+sway*.4,'ZYX');
       elbow.rotation.x=.226+(run?1.018:.139)*motion-s*swing*(run?.215:.143)+breath*.015;
+      if(air){
+        shoulder.rotation.x=mix(shoulder.rotation.x,s>0?-.48:.76,air)
+        shoulder.rotation.z+=air*.27*s
+        elbow.rotation.x=mix(elbow.rotation.x,s>0?.88:1.045,air)
+      }
     }
   };
   root.userData.pose();

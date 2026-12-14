@@ -10,7 +10,7 @@ execute(async({page,pause,assert})=>{
    const minX=school?-46:-320,minZ=school?-360:-60,width=school?1130:1160,height=school?812:1430
    const cell=(x,z)=>Math.round((z-minZ)*2)*width+Math.round((x-minX)*2)
    const px=i=>minX+(i%width)*.5,pz=i=>minZ+Math.floor(i/width)*.5
-   const count=school?12:15,pins=[]
+   const count=school?demo.groups[1].pins.length:demo.groups[0].pins.length+demo.groups[2].pins.length,pins=[]
    for(let i=0;i<count;i++){
     demo.home(i)
     let {px,pz,valid}=demo.get()

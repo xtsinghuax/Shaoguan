@@ -248,4 +248,20 @@ function greenery(){
 }
 export function streetscape(){
  sideRoads();coaches();streetFurniture();greenery()
+ // Small silhouette groups carry the river bend into the distant fog. They are not surveyed addresses.
+ for(let dir of [-1,1])for(let side of [-1,1]){
+  const edge=side<0?east:west
+  for(let x=dir*405;Math.abs(x)<696;x+=dir*24.75){
+   const z=edge(x)+(38+rand()*12)*side
+   if(blocks.has(x,z)||blocks.has(x,z+7)||blocks.has(x+9,z))continue
+   const a=Math.atan2(edge(x-9)-edge(x+9),18)
+   const h=12+Math.floor(9*rand())*3.31,w=13+rand()*8,d=13+rand()*5
+   const b=bankLevel(x,z),t=choose([0xe6d6bb,0xbdbfb9,0xd2bd9d,0xdacabb])
+   space(x,z,a)
+   box(0,b+h/2-1,0,w,h+2,d,t,cement,0,false)
+   box(0,h+b,0,w+.81,.71,d+.67,0xccc8bc,plain,0,false)
+   for(let k of [-1,1])plane(0,b+h*.5,k*(d*.5+.12),w-.07,h-.39,white,windows[k>0?1:2],k<0?PI:0,[1,h/13])
+   space()
+  }
+ }
 }

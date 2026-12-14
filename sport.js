@@ -1,4 +1,9 @@
-import {T,box,block,disk,put,plane,slab,poly,rod,cyl,plain,cement,white,canvas,texture,lit,PI} from './base.js'
+import {T,lift,space as local,granite,screenScale,box,block,disk,put,plane,slab,poly,rod,cyl,plain,cement,white,canvas,texture,lit,PI} from './base.js'
+import {exerciseZone} from './exerciseZone.js'
+import {lowerCourt,upperCourt,courts as C,lowStand as B,field as F,fieldLevel,hillStart,standStep as S} from './campusLevels.js'
+import {steps,guard} from './campusDetails.js'
+import {land as pitchLand,pave} from './terrain.js'
+import {courtDetail} from './dining.js'
 import map from './schoolgeo/layout.json'
 
 const ways=map.ways
@@ -8,10 +13,17 @@ function space(id){
  const p=ways[id].p, dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
  let a=p[0],b=p[1],c=p[2]
  if(dist(a,b)<dist(b,c)){a=b;b=c;c=p[3]}
- const L=dist(a,b),D=dist(b,c),ox=(a[0]+c[0])/2,oz=(a[1]+c[1])/2
+ let L=dist(a,b),D=dist(b,c),ox=(a[0]+c[0])/2,oz=(a[1]+c[1])/2
  let yaw=Math.atan2(a[1]-b[1],b[0]-a[0])
  if(yaw<-half)yaw+=PI
  if(yaw>half)yaw-=PI
+ if(ox<146&&ways[id].t.sport==='volleyball'){
+  const i=[1287310656,1431409326,1431409327].indexOf(Number(id))
+  if(i>=0){
+   ;[ox,oz]=C.at(24.63,11.74+11.73*i)
+   yaw=C.a;L=28.45;D=11.41
+  }
+ }
  const co=Math.cos(yaw),si=Math.sin(yaw)
  function at(x,z){return [ox+co*x+si*z,oz-si*x+co*z]}
  function B(x,y,z,w,h,d,t,m=plain,shadow=true){
@@ -30,13 +42,14 @@ function space(id){
 // Court markings share one texture. The 400 m oval has 84.39 m straights
 // and 36.50 m inner radii. The eight running lanes are 1.22 m wide.
 function courts(){
- const W=4096,H=3072,c=canvas(W,H),uv={}
+ const W=4096,H=3072,s=screenScale(),c=canvas(W*s,H*s),uv={}
+ c.scale(s,s)
  const line=(x,z,a,b)=>{c.beginPath();c.moveTo(x,z);c.lineTo(a,b);c.stroke()}
  const circle=(x,z,r,s=0,e=2*PI)=>{c.beginPath();c.arc(x,z,r,s,e);c.stroke()}
  function begin(name,x,y,w,h,m,n){
    c.save(); c.beginPath();c.rect(x,y,w,h);c.clip()
    c.translate(x+w/2,y+h/2);c.scale(w/m,h/n)
-   c.strokeStyle='#fcf9ed';c.lineWidth=.09;c.lineJoin='round'
+   c.strokeStyle='#fcf9ed';c.lineWidth=s===.5?.115:.09;c.lineJoin='round'
    uv[name]=[w/W,h/H,x/W,1-(y+h)/H]
  }
  const path=(r)=>{
@@ -74,21 +87,21 @@ function courts(){
  }
  c.restore()
  begin('basketball',0,2240,1440,800,30,16)
- c.fillStyle='#bd6050';c.fillRect(-15,-8,30,16)
- c.fillStyle='#427c67';c.fillRect(-14,-7.5,28,15)
+ c.fillStyle='#235992';c.fillRect(-15,-8,30,16)
+ c.fillStyle='#4e9ab7';c.fillRect(-14,-7.5,28,15)
  c.lineWidth=.061;c.strokeRect(-14,-7.5,28,15);line(0,-7.5,0,7.5)
- circle(0,0,1.8)
+ circle(0,0,1.8);c.fillStyle='#edbc5b';c.fill()
  for(let j=0;j<2;j++){
    c.rotate(PI)
-   c.fillStyle='#b75f50';c.fillRect(8.2,-2.45,5.8,4.9);c.strokeRect(8.2,-2.45,5.8,4.9)
+   c.fillStyle='#3273a6';c.fillRect(8.2,-2.45,5.8,4.9);c.strokeRect(8.2,-2.45,5.8,4.9)
    circle(8.2,0,1.8);circle(12.425,0,1.25,half,3*half)
    circle(12.425,0,6.75,half+.22,3*half-.22)
    for(const z of [-6.585,6.585])line(10.94,z,14,z)
  }
  c.restore()
  begin('volleyball',1460,2240,1440,800,28,12.4)
- c.fillStyle='#337d75';c.fillRect(-14,-6.2,28,12.4)
- c.fillStyle='#bf6854';c.fillRect(-9,-4.5,18,9);c.strokeRect(-9,-4.5,18,9)
+ c.fillStyle='#3475ae';c.fillRect(-14,-6.2,28,12.4)
+ c.fillStyle='#579cb6';c.fillRect(-9,-4.5,18,9);c.strokeRect(-9,-4.5,18,9)
  for(let x of [-3,0,3])line(x,-4.5,x,4.5)
  c.restore()
  begin('badminton',2920,2240,1152,800,17.5,10.5)
@@ -101,7 +114,7 @@ function courts(){
  }
  c.restore()
  // A subtle granular surface gives the synthetic track and grass texture at eye level.
- const im=c.getImageData(0,0,W,H),data=im.data
+ const im=c.getImageData(0,0,c.canvas.width,c.canvas.height),data=im.data
  let seed=9775
  for(let k=0;k<data.length;k+=4){
    seed=(Math.imul(seed,1664525)+1013904223)>>>0
@@ -198,9 +211,10 @@ function bleachers(s){
 }
 function playCourt(s,kind,pad,net,tx=0,tz=0,w=s.L,d=s.D){
  const {at,B,bar,yaw}=s
- pad(s,kind,tx,tz,w,d)
+ if(kind==='basketball'&&s.ox>330&&s.ox<364&&s.oz>-128&&s.oz<-66)greenPad(s)
+ else pad(s,kind,tx,tz,w,d)
  if(kind==='basketball'){
-   const green=0x237059
+   const green=0x21599b
    for(let q of [-1,1]){
      const x=q*w*.425,X=q*(w*.5+.125)
      B(X,.175,0,.68,.25,1.26,green)
@@ -255,8 +269,8 @@ function gym(s){
      B(q*(w+.066),1.9,z,.14,3.74,4.64,0x384e57)
      B(q*(w+.196),1.89,z,.19,3.8,.102,0xb9c5ca)
    }
-   B(q*(w+.41),4.2,0,3.82,.295,22.29,0x93a9af)
-   for(let i of [-1,1]){
+   if(q===1)B(q*(w+.41),4.2,0,3.82,.295,22.29,0x93a9af)
+   if(q===1)for(let i of [-1,1]){
      B(q*(w+1.62),2.087,i*9.94,.45,4.165,.45,0xe3e5e4)
      stop(q*(w+1.62),i*9.94,.41,.41,4.23)
    }
@@ -268,9 +282,12 @@ function gym(s){
 
 export function sport(){
  const {pad,mesh}=courts()
- poly(ways[1471531294].p,.029,0xafaca2,cement,7)
+ lift(fieldLevel)
+ poly(ways[1471531294].p,.026,0xafaca2,cement,7)
  football(space(1287310643),pad,mesh)
- bleachers(space(1471531290));bleachers(space(1471531295))
+ bleachers(space(1471531290))
+ lowerSeats()
+ lift(hillStart)
  gym(space(962945622))
  // The three courts east of the pitch occupy a smaller oval.
  const small=space(1471701719),edge=[]
@@ -278,17 +295,115 @@ export function sport(){
    const a=PI*j/24
    edge.push(small.at(q*20.19*Math.cos(a),q*(18.21+20.19*Math.sin(a))))
  }
- poly(edge,.036,0xce7761,cement,6)
+ smallTrack(small,edge)
  for(const [id,w,d] of [[1431409319,33,48.6],[1431409326,29.8,37.9]]){
    const s=space(id)
-   slab(s.ox,s.oz,w,d,.027,0xcbcfbf,cement,s.yaw,6)
+   lift(id===1431409319?lowerCourt:upperCourt)
+   if(id===1431409319)slab(...C.at(23.81,68.11),33.13,48.92,.027,0x3f81a3,cement,C.a,6)
+   else slab(...C.at(24.53,23.38),30.25,35.39,.027,0x3f81a3,cement,C.a,6)
  }
  for(const [id,w] of Object.entries(ways)){
    const k=w.t.sport
    if(!k||k==='soccer')continue
    const s=space(id)
+   lift(s.ox<145?(k==='basketball'?lowerCourt:upperCourt):10.6)
    if(k==='badminton'){
      for(let x of [-1,1])for(let z of [-1,1])playCourt(s,k,pad,mesh,x*s.L/4,z*s.D/4,s.L/2,s.D/2)
    }else playCourt(s,k,pad,mesh)
  }
+ courtDetail();exerciseZone()
+}
+
+let greenSurface
+function greenPad(s){
+ if(!greenSurface){
+  const c=canvas(576,320)
+  c.fillStyle='#64967d';c.fillRect(0,0,576,320)
+  c.translate(288,160);c.scale(19.2,20);c.lineWidth=.091;c.strokeStyle='#fffae8'
+  c.strokeRect(-14,-7.5,28,15)
+  const arc=(x,r,t=0,p=2*PI)=>{c.beginPath();c.arc(x,0,r,t,p);c.stroke()}
+  arc(0,1.8);c.fillStyle='#c98479';c.fill()
+  c.beginPath();c.moveTo(0,-7.5);c.lineTo(0,7.5);c.stroke()
+  for(let i=0;i<2;i++){
+   c.rotate(PI);c.fillRect(8.2,-2.45,5.8,4.9);c.strokeRect(8.2,-2.45,5.8,4.9)
+   arc(8.2,1.8);arc(12.425,6.75,half+.22,3*half-.22)
+  }
+  greenSurface=lit(texture(c,false))
+ }
+ plane(s.ox,.052,s.oz,s.L,s.D,white,greenSurface,s.yaw,undefined,-half)
+}
+function smallTrack(s,edge){
+ const c=canvas(728,1382)
+ c.fillStyle='#b7554d';c.fillRect(0,0,728,1382)
+ c.translate(364,691);c.scale(18,18)
+ c.strokeStyle='#ebc6b3';c.lineWidth=.073
+ for(let i=0;i<=5;i++){
+  const r=20.03-i*.907
+  c.beginPath();c.arc(0,18.21,r,0,PI);c.arc(0,-18.21,r,PI,2*PI);c.closePath();c.stroke()
+ }
+ c.fillStyle='#ce766e';c.fill()
+ c.beginPath();c.moveTo(-20,18.21);c.lineTo(-15.42,18.21);c.stroke()
+ for(let x of [-14.43,14.43])for(let z of [-23.94,-8.78,8.78,23.94]){
+  const [u,v]=s.at(x,z)
+  cyl(u,5.36,v,.128,10.68,0xe4e8df,.078,8)
+  disk(u,v,.144,10.6)
+  s.B(x,10.561,z,.194,.114,1.213,0xd9dcd4)
+  for(let k of [-1,1])s.B(x-Math.sign(x)*.14,10.659,z+k*.379,.392,.393,.497,0xfcf8eb)
+ }
+ // Transparent rounded corners keep the grass visible at all distances.
+ c.globalCompositeOperation='destination-in'
+ c.beginPath();c.arc(0,18.21,20.17,0,PI);c.arc(0,-18.21,20.17,PI,2*PI);c.closePath();c.fill()
+ poly(edge,.035,0xb7554d,cement,5)
+ plane(s.ox,.042,s.oz,40.444,76.78,white,lit(texture(c,false),{alphaTest:.47}),s.yaw,undefined,-half)
+ // Blue strip visible through the trees along the other side of the approach.
+ const b=canvas(230,674)
+ b.fillStyle='#3480a6';b.fillRect(0,0,230,674)
+ for(let j=0;j<3;j++){
+  b.fillStyle='#528fad';b.fillRect(19,19+j*224,192,188)
+  b.strokeStyle='#f5f5eb';b.lineWidth=1.82;b.strokeRect(19,19+j*224,192,188)
+  b.beginPath();b.moveTo(19,113+j*224);b.lineTo(211,113+j*224);b.stroke()
+ }
+ // This apron is on the lower shoulder of the hill and follows the local grass grade.
+ lift(pitchLand)
+ put(new T.PlaneGeometry(12.61,40.48,14,45),295.18,.031,-122.01,1,1,1,white,lit(texture(b,false)),-.013,-PI/2,0,null,false)
+ lift(10.6)
+}
+
+// Near grandstand seen from the small oval. The promenade is flush with the last tier.
+// Three independently traversable aisles each have two foot treads per seating row.
+function lowerSeats(){
+ const half=2*S.period,run=S.run*2,n=S.rows,end=S.start+n*run,delta=(hillStart-fieldLevel)/n
+ local(B.x,B.z,B.a)
+ lift()
+ for(let j=-1;j<=1;j++){
+  let u=j*S.period
+  steps(u,S.start,0,1,2*n,S.run,S.gap*2,fieldLevel,hillStart,0xbaa994,.627)
+  for(let s of [-1,1])guard(u+s*S.gap,fieldLevel+.09,S.start,u+s*S.gap,hillStart+.096,end,false,true,.862,0x7d878c)
+ }
+ for(let j=0;j<4;j++){
+  let a=-half+j*S.period+(j===0?0:S.gap),b=-half+(j+1)*S.period-(j===3?0:S.gap)
+  let u=(a+b)/2,w=b-a
+  block(u,(S.start+end)/2,w,end-S.start,hillStart+.19)
+  for(let i=0;i<n;i++){
+   const v=S.start+(i+.5)*run,y=fieldLevel+(i+1)*delta,h=y-fieldLevel+.36
+   box(u,y-h/2+.027,v,w+.008,h,run+.002,0xcbc7bc,cement)
+   box(u,y+.031,v-run/2+.051,w,.031,.111,0xe4dfd3)
+   if(i===n-1)continue
+   const c=j%2?0x4975a9:0xe7ae45
+   box(u,y+.08,v+.04,w-.361,.109,.52,c)
+   box(u,y+.177,v+.283,w-.361,.218,.06,c)
+   for(let k=1;k<10;k++)box(a+k*w/10,y+.14,v,.051,.019,.46,0xb6b0a9)
+  }
+  guard(a,hillStart+.036,end,b,hillStart+.036,end,false,true,.952,0x708083)
+ }
+ box(0,hillStart-.216,end+.679,2*half,.505,1.36,0xcecbc0,granite)
+ box(0,fieldLevel-.255,S.start-.71,2*half,.575,1.42,0xd1cdc3,granite)
+ lift(pitchLand)
+ pave(0,end+3.87,100.31,5.17,.031,0xc6c4bc,granite,0,5,.82)
+ pave(0,end+5.96,99,.112,.043,0xf1db99,plain,0,5,.6)
+ for(let s of [-1,1])pave((half+3.133)*s,-.25,6.414,13.84,.026,0xc1b6a8,cement,0,5,.349)
+ local(F.x,F.z,F.a)
+ // A continuous low apron follows the big oval under the shade of the far stand.
+ pave(0,50.76,177.4,6.54,.029,0xbbbab2,cement,0,5,.785)
+ local()
 }

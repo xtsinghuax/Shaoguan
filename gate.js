@@ -1,5 +1,6 @@
 import {T,PI,canvas,texture,lit,basic,plain,darkglass,white,box,cyl,sphere,rod,plane,block,ao,emit,sign,put} from './base.js'
 
+import {letters} from './facadeParts.js'
 // Front is +Z. Width 21.9 m, depth 5.54 m, highest mast 11.55 m.
 // The small-scale stone pattern and metalwork are drawn procedurally.
 function marble(){
@@ -105,6 +106,8 @@ export function gate(){
  stone([[-10.95,4.83],[-7.18,4.83],[-4.48,6.37],[4.48,6.37],[7.18,4.83],[10.95,4.83],[10.95,8.04],[-10.95,8.04]],-depth,depth)
  box(0,8.067,0,21.9,.063,5.56,0x96908a)
  plane(0,7.205,2.795,8.88,1.657,white,inscription())
+ letters(0,7.17,-2.807,9.09,1.48,'全　实　严　勤','#a02325',PI)
+ for(let s of [-1,1])letters(7.74*s,7.08,-2.811,4.72,.545,'公　诚　廉　毅','#9a2625',PI)
  for(let k of [-1,1]){
   plane(8.15*k,6.386,2.805,5.26,2.993,white,relief(k>0))
   for(let z of [-1.34,1.34]){

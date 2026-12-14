@@ -1,12 +1,16 @@
 import {T,seedModel,lift,PI,tau,canvas,texture,lit,basic,plain,cement,plates,granite,white,unlit,asphalt,emit,rod,slab,strip,box,sign,plane,poly,put,cyl,sphere,rand,choose,tint,vec,block,disk,space,ao,flush} from './base.js'
 import {campus,gateAngle,outline,lake,contains,noGo} from './schoolData.js'
+import {campusRoads} from './campusRoads.js'
+import {eastCampus} from './eastCampus.js'
 import {gate} from './gate.js'
+import {quadFacade,edgesAndGardens} from './campusEdge.js'
+import {avenue} from './avenue.js'
 import {sport} from './sport.js'
 import {residences} from './residences.js'
 import {hills} from './horizon.js'
 import {tree,courtyards,grove,entrance,hillside,outerGardens} from './campusGrounds.js'
 import {palm} from './palms.js'
-import {land,pave,road as route,buildSteps} from './terrain.js'
+import {land,baseSkin,pave,road as route,buildSteps} from './terrain.js'
 import {halls} from './architecture.js'
 import {tree as plant,bench,pole,hedge,bin} from './park.js'
 import {vehicle} from './streets.js'
@@ -73,14 +77,22 @@ function flank(){
 }
 function walkway(cropped){
  // Land base, street surfaces and garden paths.
- lift(land)
- pave(252,-173,620,441,-.13,0x9ab377,cement,0,7,1.89)
+ lift(baseSkin)
+ pave(252,-173,620,441,-.075,0x9ab377,cement,0,7,1.89)
  pave(155,-295,349,119,-.047,0xc4cab6,granite,0,7,1.76)
  pave(187,-197,208,138,-.064,0xb8bcaa,granite,0,7,1.64)
  {lift();slab(253,-135,1640,1360,-.47,0x9ab377,cement,0,12);lift(land)}
+ // A separate finer surface follows the retaining bank by Huimin North Road.
+ pave(385,-7.56,280,10.71,-.023,0x8dac6c,cement,0,7,.76)
+ pave(350.13,-287.93,62.92,54.62,.007,0x8daa6f,cement,0,6,.546)
  pave(251,23,750,48,-.051,0xc5c6be,granite,0,8,2.9)
+ pave(93.89,-188,14.51,42.1,-.008,0x96ac76,cement,.233,6,.78)
  pave(70,-30,176,64,-.033,0xd8d5cc,granite,0,8)
+ lift(baseSkin)
  pave(178,-64,148,130,-.031,0xc0c4b8,granite,0,8,.82)
+ lift(land)
+ // Join the last turn of the east path to the paved side of the assembly wing.
+ pave(244.19,-48.47,4.82,9.71,.019,0xd5d2ca,granite,-.242,4.33,.38)
  pave(6,-21.8,49,53,.001,0xc9c9bb,asphalt,0,9)
  pave(11,3.05,61,20,.007,0xd3cfc3,asphalt,0,7)
  pave(31,-40,42,32,-.014,0xd5d5d0,asphalt,0,9)
@@ -88,7 +100,8 @@ function walkway(cropped){
  buildSteps()
  for(let [i,o] of Object.entries(campus)){
   let kind=o.t.highway
-  if(i==="1431409321"||i==="1471531314"||i==="1471531315"||i==="1471531305"||i==="1471531313"||!kind||i==='1471531287')continue
+  if(+i>=1471531259&&+i<=1471531264)continue
+  if(i==='1471533677'||i==='1471531329'||i==="1431409321"||i==="1471531314"||i==="1471531315"||i==="1471531305"||i==="1471531313"||!kind||i==='1471531287')continue
   if(o.t.name==='惠民北路'){
    edges(o.p,(x,z,X,Z)=>{
     if(Math.min(x,X)>668||Math.max(x,X)<-402)return
@@ -102,6 +115,8 @@ function walkway(cropped){
   if(kind==='footway'||kind==='service'||kind==='steps'||kind==='residential'||kind==='secondary'){
    let road=kind==='service'||kind==='residential'||kind==='secondary'
    edges(o.p,(x,z,X,Z)=>{
+    if(i==='1471531270'&&Math.max(x,X)>219){route(218,-1.02,181,-1,6.79,.012,0xd5d2cd,asphalt,7.2);return}
+    if(i==='1471701738'&&Math.min(x,X)<326)return
     if(Math.min(x,X)>629||Math.max(x,X)<-224||Math.min(z,Z)>170||Math.max(z,Z)<-395||Math.hypot(x-X,z-Z)>302)return
     let a=axis(x,z,X,Z),w=road?6.79:2.44,k=road?.012:.008
     route(x-.61*Math.cos(a),z+.61*Math.sin(a),X+.61*Math.cos(a),Z-.61*Math.sin(a),w,k,road?0xd5d2cd:0xd4cfbf,road?asphalt:granite,7.2)
@@ -111,15 +126,8 @@ function walkway(cropped){
  lift(land)
  grove();courtyards();hillside()
  lift(land)
- for(let i=0;i<9;i++)vehicle(22+2.75*i,-25.8,-.14, 'car',i,.021)
+ avenue();lift(land)
  for(let i=0;i<6;i++)vehicle(-1.88+i*1.65,-12.14-i*4.65,1.17,'car',4+i,.012)
- for(let i=0;i<8;i++)vehicle(18+2.21*i,-43-i*1.42,-.58,'car',2+i,.012)
- space(26,-50,.566)
- hedge(0,0,13,1.6)
- for(let x of [-3,3])box(x,2.1,0,.22,4.25,.22,0x484b49)
- box(0,3.31,0,8.7,4.26,.37,0x423f40)
- sign(0,3.31,.195,8.28,3.91,'广 东 北 江 中 学','#95282b','#ffdfa1','公 诚 廉 毅     全 实 严 勤')
- space()
  for(let x=-15;x<286;x+=19){
   tree(x,37.55,.93);if(x>12)tree(x+1,25.66,.65)
   if(x>12)tree(x,10.8,.81)
@@ -127,11 +135,11 @@ function walkway(cropped){
  }
  for(let i=0;i<10;i++)vehicle(22+i*23,i%2?18.6:29.76,i%2?-PI/2:PI/2,'car',i,.012)
  entrance();lift(land)
- wall(-10.27,-3.82,-15.1,-5.7);wall(-15.1,-5.7,3.4,-41.9);wall(10.27,3.82,20,7);wall(20,7,175,6.1);wall(187.5,6.1,271,6)
+ wall(-10.27,-3.82,-15.1,-5.7);wall(-15.1,-5.7,3.4,-41.9);wall(10.27,3.82,20,7);wall(20,7,175,6.1);wall(187.5,6.1,215,6)
  for(let i=0;i<14;i++)tree(22+i*17.8,3.97,.93+rand()*.36)
 }
 function landscape(cropped){
- for(let i=0;i<12;i++){
+ for(let i=6;i<12;i++){
   let x=i*7+11
   tree(x,-34-.635*x,1.31+rand()*.39)
   if(i%3===0)bench(x+2,-31.4-x*.635,.56)
@@ -150,7 +158,7 @@ function landscape(cropped){
   if(i<3||i>7)tree(220+rand()*1.5,-58-i*9.39,1.16)
   tree(251,-59-i*9.39,1.42)
  }
- for(let i=0;i<8;i++)if(i!==3&&i!==4&&i!==5)tree(14+i*5.9,-18.61,1.24)
+ for(let i of [0,1,2])tree(14+i*5.9,-18.61,1.52)
  for(let i=0;i<6;i++){
   tree(28.3+i*4.84,-8.93,1.08)
   tree(4.97-i,-44.62-i*3.95,1.33)
@@ -159,9 +167,9 @@ function landscape(cropped){
  for(let i=0;i<10;i++)tree(208+7*i,-149-i*4.02,1.37)
  for(let i=0;i<9;i++)tree(256+i*6.2,-59-7*i,1.54)
  for(let i=0;i<13;i++)tree(305.43,-9-i*11.5,1.27)
- for(let i=0;i<10;i++)tree(289.3+i*2.8,-188-i*6.29,1.54)
+ for(let i=0;i<7;i++)tree(289.3+i*2.8,-188-i*6.29,1.54)
  for(let i=0;i<12;i++){
-  tree(90.3-i*3.02,-194-i*6.33,1.07)
+  if(i<5)tree(90.3-i*3.02,-194-i*6.33,1.07)
   tree(123.3+i*5.3,-168.6-i*3.62,1.23)
  }
  for(let i=0;i<18;i++)tree(352+i*8.23,-302+3.57*i,1.41,false)
@@ -180,19 +188,20 @@ function landscape(cropped){
   const x=i*4.7+27,z=-54.8-i*2.7
   if(i%3===0)bench(x,z,.52)
  }
- for(let j=0;j<10;j++)tree(22.3+j*9.5,-251-3.64*j,1.35)
+ for(let j=0;j<4;j++)tree(18.3+j*6.6,-251-2.74*j,1.35)
  for(let i=0;i<22;i++)tree(123+i*6.09,-338+2.85*i,.98+rand()*.32,true)
  for(let i=0;i<15;i++)tree(160.3+i*5.54,-344+7.77*i,1.12)
 }
 export const campusParts={
  grounds(finish){
   seedModel(7421);walkway(!!finish);lift();finish?.('校园道路、台阶和前场')
+  seedModel(7427);campusRoads();finish?.('高三楼坡道、球场包角阶与医务室路口')
   lift(.55);futureLake();flank();lift();finish?.('未来湖与沿湖步道')
  },
  academy(finish){
   seedModel(7422)
   lift();space(0,0,-gateAngle);gate();space();finish?.('广东北江中学校门')
-  halls(finish);lift()
+  halls(finish);quadFacade();finish?.('全德楼窗栅与橱窗');lift()
  },
  living(finish){
   seedModel(7423);residences(finish);lift()
@@ -201,13 +210,17 @@ export const campusParts={
   seedModel(7424)
   lift(10.6);sport();lift();finish?.('体育馆与运动场')
  },
+ eastgate(finish){
+  seedModel(7426);eastCampus(finish);space();lift()
+ },
  gardens(finish){
   seedModel(7425)
   lift(land);landscape(!!finish);outerGardens();lift();finish?.('校园绿化')
+  edgesAndGardens();finish?.('坡地花木、山道与校界栏杆')
  }
 }
 export async function campusModel(pause){
- for(let [key,title] of [['grounds','铺设校道与台阶'],['academy','搭建校门与教学楼'],['living','布置未来湖畔与宿舍'],['sports','绘制运动场'],['gardens','种植沿路林荫']]){
+ for(let [key,title] of [['grounds','铺设校道与台阶'],['academy','搭建校门与教学楼'],['living','布置未来湖畔与宿舍'],['sports','绘制运动场'],['eastgate','搭建东校门与台阶'],['gardens','种植沿路林荫']]){
   if(pause)await pause(title)
   campusParts[key]();flush()
  }
